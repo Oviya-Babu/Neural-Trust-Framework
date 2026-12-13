@@ -1,4 +1,4 @@
-"""Unit tests for trust_kernel/canon.py (CLAUDE.md §8, §9)."""
+"""Unit tests for trust_kernel/canon.py (Architecture.md §8, §9)."""
 
 import unittest
 

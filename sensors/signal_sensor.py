@@ -1,4 +1,4 @@
-"""Signal evidence producer (CLAUDE.md §2, §10, Phase 8 Step 2).
+"""Signal evidence producer (Architecture.md §2, §10, Phase 8 Step 2).
 
 Grounded, REAL measurement source (config/claim_registry.json's
 signal.provisional_v0: measurement_source=REAL, host_independence=SAME_HOST,
@@ -62,7 +62,7 @@ Signal's; this producer never reads the classifier's output.
 
 calibration_status: this module computes a real measurement from real data,
 but config/eis.v0.json's ROC/threshold config for signal.provisional_v0 is
-still the Phase 2 placeholder curve (CLAUDE.md §14: "Phases 1-9 run under
+still the Phase 2 placeholder curve (Architecture.md §14: "Phases 1-9 run under
 calibration_status: provisional... Phase 9's measured-ROC integration"
 flips it) -- measured ROC integration is explicitly Phase 9, not this step.
 

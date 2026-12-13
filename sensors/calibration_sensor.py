@@ -1,10 +1,10 @@
-"""Calibration evidence producer (CLAUDE.md §2, §4, §10, Phase 8 Step 2).
+"""Calibration evidence producer (Architecture.md §2, §4, §10, Phase 8 Step 2).
 
 Grounded, REAL measurement source (config/claim_registry.json's
 calibration.provisional_v0: measurement_source=REAL, host_independence=
 SAME_HOST, forgeable_under_A_code=TRUE).
 
-CLAUDE.md §4 is explicit about what this dimension is and is not: "LOW
+Architecture.md §4 is explicit about what this dimension is and is not: "LOW
 Calibration = detected mapping collapse (electrode shift, session
 mismatch, enrollment failure); the intent map is known invalid... It does
 not defend against within-prior calibration poisoning, which keeps the

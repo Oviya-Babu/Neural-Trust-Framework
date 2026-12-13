@@ -1,5 +1,5 @@
 """Pure stability statistics for the ROC-estimability diagnostic
-(prerequisite to Phase 9's cohort decision; CLAUDE.md not modified by this
+(prerequisite to Phase 9's cohort decision; Architecture.md not modified by this
 work; no real ROC threshold is derived or read off here -- see
 experiments/roc_estimability_diagnostic.py's module docstring for the
 full gate). Zero heavy dependencies (stdlib only), following the same

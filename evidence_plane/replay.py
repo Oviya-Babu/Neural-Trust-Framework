@@ -1,4 +1,4 @@
-"""Verdict replay (CLAUDE.md §8, §12, §13): given a verdict and its
+"""Verdict replay (Architecture.md §8, §12, §13): given a verdict and its
 consumed statement set, an independent verifier recomputes π and confirms
 exact agreement. Replay does not re-run T4 admission (signature/schema/
 authorization/window/arrival) -- that decision was already made once, at

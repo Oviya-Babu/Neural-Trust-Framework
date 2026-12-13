@@ -1,14 +1,14 @@
 # OSF Pre-registration — SBA (Session Budget Allocation) methodology
 
 **Status: DRAFT, prepared for PI review. NOT submitted to OSF. No git
-timestamp on this file substitutes for pre-registration (CLAUDE.md §13: "A
+timestamp on this file substitutes for pre-registration (Architecture.md §13: "A
 git timestamp is not pre-registration — history is rewritable and
 reviewers know it."). This document is submission-ready text only; actual
 registration is a PI action on the OSF platform, before Phase 9 begins.**
 
-This corresponds to the CLAUDE.md §20/§28 freeze, which has been APPLIED
-(CLAUDE.md hash confirmed to have changed only by the freeze itself — see
-`docs/CLAUDE-MD-DIFF-SBA-FREEZE-APPLIED.md`). Nothing in this document
+This corresponds to the Architecture.md §20/§28 freeze, which has been APPLIED
+(Architecture.md hash confirmed to have changed only by the freeze itself — see
+`docs/Architecture-MD-DIFF-SBA-FREEZE-APPLIED.md`). Nothing in this document
 derives a real ROC threshold; Phase 9 has not started.
 
 ---
@@ -18,7 +18,7 @@ derives a real ROC threshold; Phase 9 has not started.
 The **methodology** that will convert an illustrative session-availability
 budget into per-claim α and β values once Phase 9 supplies real ROC
 curves — not any particular budget value, and not any threshold. This
-follows the same "reference values, not prescriptions" pattern CLAUDE.md
+follows the same "reference values, not prescriptions" pattern Architecture.md
 §6 already applies to Ceil/Env, and §14 applies to the milestone table:
 label the parameters as illustrative, fix the *procedure* that acts on
 them.
@@ -29,7 +29,7 @@ fixed in advance):
 - Per-claim ROC curves.
 - Derived θ1/θ2/band_cap values for any claim.
 - The `calibration_status: measured` transition.
-- Any accuracy/AUC figure (already out of scope per CLAUDE.md §17a: "its
+- Any accuracy/AUC figure (already out of scope per Architecture.md §17a: "its
   decoding accuracy is explicitly not a result").
 
 ## 2. Fixed prior to seeing any real ROC data
@@ -39,7 +39,7 @@ fixed in advance):
 B ∈ {0.1%, 1%, 5%} per 8-hour session. This is the fixed set. No budget
 value outside this set may be added, and none of the three may be dropped,
 after Phase 9's ROC data is seen. Reported as a feasible region across all
-three, not a single point estimate (CLAUDE.md §17's original instruction,
+three, not a single point estimate (Architecture.md §17's original instruction,
 carried into §20).
 
 ### 2.2 Event model
@@ -98,7 +98,7 @@ Position A, deterministic enforcement has no probability of failure on
 demand: P(x ⊓ Ceil > Ceil) = 0 exactly, by the meet axiom underlying T5,
 not by measurement. A PFD-style β would therefore be circular (deriving a
 probability from a quantity that is provably always zero) and would
-additionally imply an unclaimed SIL rating (CLAUDE.md §1: "Never claimed:
+additionally imply an unclaimed SIL rating (Architecture.md §1: "Never claimed:
 ... SIL certification").
 
 **If the consequence-exposure budget itself is unsourced** (no
@@ -114,7 +114,7 @@ regardless of what β is set to, so β does not have to certify safety by
 itself. A system without T5's independent, verdict-independent consequence
 bound could not use this derivation; it would need β to constitute the
 safety case, which is exactly the SIL-certification claim this project
-explicitly disclaims (CLAUDE.md §1).
+explicitly disclaims (Architecture.md §1).
 
 ### 2.5 Representation
 
@@ -127,7 +127,7 @@ values the event-model investigation measured (range 1.30×10⁻⁷ ..
 sufficient with margin (minimum 130×) across all 18, not just the closest
 case (`artifacts/eis_v1_precision_validation_report.json`). This is a
 representation change only: `config/eis.v0.json` is untouched, and the
-wire/signed-statement/crypto path (CLAUDE.md §8, §9) is byte-identical
+wire/signed-statement/crypto path (Architecture.md §8, §9) is byte-identical
 before and after (source-hash and AST-checked, not merely asserted).
 
 ### 2.6 Tail-Floor Rule
@@ -153,7 +153,7 @@ failing these bars, θ2 falls under the rule with the same disclosure.
 introduced; (b) it fails in the conservative direction — it cannot
 manufacture a permissive threshold by extrapolating into unmeasured tail,
 consistent with the architecture's fail-closed / missing-claim-reads-LOW
-discipline (CLAUDE.md §10).
+discipline (Architecture.md §10).
 
 **Measured, not assumed, whether the trigger differentiates by budget:** a
 dedicated diagnostic (`docs/ROC-ESTIMABILITY-DIAGNOSTIC.md`) checked this
@@ -175,7 +175,7 @@ tail_floor}` label, per claim per swept budget, in `config/eis.v1.json`,
 validated fail-closed by `trust_kernel/bands.py`, and therefore covered by
 `roc_config_hash()` — demonstrated directly by mutating a resolution_status
 value and observing the hash change. This is not a new wire/signed field
-(CLAUDE.md §8's frozen Statement/Verdict schema is byte-identical), but it
+(Architecture.md §8's frozen Statement/Verdict schema is byte-identical), but it
 is not silently editable either: it is protected by the same six-config-hash
 discipline §8 already applies to every other config value. §9's crypto rule
 set is untouched; the label is consulted by nobody in π's call path.
@@ -183,11 +183,11 @@ set is untouched; the label is consulted by nobody in π's call path.
 ### 2.7 Scope condition this pre-registration is filed under
 
 There is no target clinical deployment or stakeholder for this project
-(CLAUDE.md §17a: "venue target remains CPS/security, not a clinical
+(Architecture.md §17a: "venue target remains CPS/security, not a clinical
 journal"). In that absence, every budget value above (§2.1's three B
 values, and §2.4's consequence-exposure budget if likewise unsourced) is
 evaluated **parametrically** — as an illustrative sweep — in the same
-manner CLAUDE.md §14 already treats the reference Env/Ceil values. This
+manner Architecture.md §14 already treats the reference Env/Ceil values. This
 pre-registration binds the **methodology**; it does not assert that any
 swept value is a deployment recommendation.
 
@@ -220,12 +220,12 @@ Given a budget B ∈ {0.1%, 1%, 5%}, Phase 9 must:
    never by a PFD_enforcement formulation.
 3. Express both in `config/eis.v1.json`'s ppb representation (§2.5).
 4. Derive θ1/θ2/band_cap from real, measured ROC via the existing,
-   unmodified `derive_thresholds()` formula (CLAUDE.md §4) — never
-   hand-assigned (CLAUDE.md §11, §15).
+   unmodified `derive_thresholds()` formula (Architecture.md §4) — never
+   hand-assigned (Architecture.md §11, §15).
 5. Report the per-claim ROC distribution honestly, including any claim
    whose ROC does not clear the required TPR (structurally capped at
-   band_cap = MED, CLAUDE.md §4) — not cherry-picked, not re-run with
-   adjusted α/β after observing AUC (CLAUDE.md §15).
+   band_cap = MED, Architecture.md §4) — not cherry-picked, not re-run with
+   adjusted α/β after observing AUC (Architecture.md §15).
 
 None of steps 1–5 has been performed by this document. This document fixes
 *how* they will be performed.

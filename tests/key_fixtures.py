@@ -1,5 +1,5 @@
 """Demo/test key material for Phase 3 (T4 statement admission + verdict
-issuance). Provisional -- CLAUDE.md §6 describes real key provisioning as
+issuance). Provisional -- Architecture.md §6 describes real key provisioning as
 out-of-band; there is no real hardware sensor fleet yet (that lands with
 the sensors/observer work in later phases), so secret keys here are
 deterministically derived from named seeds rather than genuinely
@@ -22,7 +22,7 @@ KERNEL_SOURCE_ID = "kernel_v0"
 
 
 def _seed_for(name: str) -> bytes:
-    return hashlib.sha256(f"CLAUDE.md-phase3-demo-key-seed:{name}".encode()).digest()
+    return hashlib.sha256(f"Architecture.md-phase3-demo-key-seed:{name}".encode()).digest()
 
 
 def keypair_for(name: str):

@@ -1,5 +1,5 @@
-"""eis.v1 precision-validation driver (CLAUDE.md prerequisite to Phase 9;
-CLAUDE.md not modified by this work; no real ROC thresholds derived here).
+"""eis.v1 precision-validation driver (Architecture.md prerequisite to Phase 9;
+Architecture.md not modified by this work; no real ROC thresholds derived here).
 
 Validates the Step 5 config-side representation fix proposed in
 docs/EVENT-MODEL-INVESTIGATION.md 5 and implemented as a NEW versioned
@@ -19,7 +19,7 @@ mutation of config/eis.v0.json. Four things, each independently falsifiable:
       pointed at config/eis.v1.json instead of eis.v0.json, via the
       config_paths override every fixture function already accepts.
   (d) Off-crypto-path: trust_kernel/canon.py and trust_kernel/sign.py
-      (the CBOR encoding + Ed25519 rule set, CLAUDE.md 8/9) are
+      (the CBOR encoding + Ed25519 rule set, Architecture.md 8/9) are
       byte-identical before and after this change, and neither imports
       trust_kernel.bands or references ppb/eis_schema_version -- confirmed
       by source hash and by AST inspection, not just by claim.

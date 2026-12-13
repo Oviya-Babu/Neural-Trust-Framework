@@ -3,7 +3,7 @@
 Status: **consolidated results section.** Every number below is sourced from
 a specific artifact/manifest pair under `artifacts/` and `provenance/`, not
 retyped from memory — the cited path is the regeneration entry point per
-CLAUDE.md §13 ("no figure enters the dissertation that cannot be regenerated
+Architecture.md §13 ("no figure enters the dissertation that cannot be regenerated
 from its manifest by one command"). Phase-by-phase; see `docs/EIS-v1.md`,
 `docs/ENFORCEMENT-v1.md`, `docs/THREAT-MODEL.md` for the conceptual layer
 these numbers instantiate, and `docs/LIMITATIONS.md` for what they do not
@@ -16,7 +16,7 @@ establish.
   `provenance/phase2_kernel_core_manifest.json`.
 - CTPR propagation: **18/18** cases match `effective_child = meet(child,
   g(FSI))` exactly. `artifacts/phase2_ctpr_table.json`.
-- Labelled per CLAUDE.md §12: machine-checked implementation conformance
+- Labelled per Architecture.md §12: machine-checked implementation conformance
   (⊓-of-monotone-maps-is-monotone is a theorem; this fails only on a dict
   typo), not independent empirical validation.
 
@@ -117,7 +117,7 @@ regardless (T5, restated from Phase 5, never re-derived).
   enforcer termination, 6× producer suppression, verdict expiry, log
   corruption, log-path exhaustion) — with the explicit caveat that reaching a
   physically-Safe actuator state after a process death is watchdog/hardware
-  territory (CLAUDE.md §6), not established by software alone.
+  territory (Architecture.md §6), not established by software alone.
 - Honest-operation false-positive rate (846 real windows, subjects 1–3, real
   Signal/Calibration per trial): shipped measured config → **0% Safe, 99.4%
   Constrained, 0.6% Normal**. Swept-budget sensitivity (Phase 9's already-

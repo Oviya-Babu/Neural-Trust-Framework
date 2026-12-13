@@ -1,4 +1,4 @@
-"""Orphan-check utility for the L8->L6 relattice (CLAUDE.md changelog
+"""Orphan-check utility for the L8->L6 relattice (Architecture.md changelog
 2026-07-19: 'Context removed... Safety removed...').
 
 Most of this is already discharged structurally by existing fail-closed

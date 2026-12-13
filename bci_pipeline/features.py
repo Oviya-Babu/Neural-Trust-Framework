@@ -1,4 +1,4 @@
-"""Feature extraction: Riemannian tangent-space mapping (CLAUDE.md §2,
+"""Feature extraction: Riemannian tangent-space mapping (Architecture.md §2,
 §17a, Phase 7). Substrate only.
 
 Baseline choice (pre-registered here, before this driver was re-run against

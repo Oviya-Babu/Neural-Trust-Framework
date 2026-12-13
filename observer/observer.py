@@ -1,4 +1,4 @@
-"""Observer (CLAUDE.md §2, P2): reads actuator feedback independently and
+"""Observer (Architecture.md §2, P2): reads actuator feedback independently and
 is the sole origin of ActuationFidelity evidence. Structurally separate
 from the Enforcement Plane -- this module imports nothing from
 enforcement/, and enforcement/ imports nothing from here or from
@@ -16,7 +16,7 @@ ever *verifies* a kernel signature (schema.verify_verdict_signature), it
 never signs. No secret key material of any kind is ever constructed,
 imported, or reachable from enforcement/'s module namespaces.
 
-There is no real actuator in this software-only prototype (CLAUDE.md §1),
+There is no real actuator in this software-only prototype (Architecture.md §1),
 so "reading actuator feedback" is modelled as the caller supplying a
 `commanded` envelope (what the enforcer wrote) and an `observed` envelope
 (what the actuator reports having realised) -- in a real deployment the

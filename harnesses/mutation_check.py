@@ -1,4 +1,4 @@
-"""Mutation testing harness (CLAUDE.md §12), covering trust_kernel/sign.py
+"""Mutation testing harness (Architecture.md §12), covering trust_kernel/sign.py
 (§9), the Phase 2 kernel core: bands.py, ctpr.py, policy.py (§4), the Phase
 3/4 wire schema and evidence plane, the Phase 5 enforcement plane (§6), and
 the Phase 6 Observer (§2, P2).

@@ -1,5 +1,5 @@
 """Executable conformance test against published Ed25519 edge-case vectors
-(CLAUDE.md §9, §14 Phase 1 deliverable).
+(Architecture.md §9, §14 Phase 1 deliverable).
 
 Vectors are read from tests/vectors/*.json, fetched verbatim from their
 sources (see each file's "_provenance" field) -- this test asserts nothing
@@ -27,7 +27,7 @@ class EdCaseSpeccheckConformanceTests(unittest.TestCase):
     """"Taming the Many EdDSAs" (Chalkias, Garillot, Nikolaenko, SSR 2020)
     edge-case vectors. Every one of the 12 published vectors is constructed
     to have a small- or mixed-order A and/or R, or an out-of-range S -- i.e.
-    every vector lies outside the domain CLAUDE.md §9 restricts verification
+    every vector lies outside the domain Architecture.md §9 restricts verification
     to. A conformant verifier rejects all 12, unconditionally."""
 
     @classmethod

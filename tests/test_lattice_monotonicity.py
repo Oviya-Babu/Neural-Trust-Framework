@@ -1,4 +1,4 @@
-"""T1 (CLAUDE.md §5): e ⊑ e' ⟹ π(e) ⊑ π(e'), for the full composed pipeline
+"""T1 (Architecture.md §5): e ⊑ e' ⟹ π(e) ⊑ π(e'), for the full composed pipeline
 ctpr -> policy, over the entire 3^6 = 729-point evidence lattice.
 
 This is machine-checked implementation conformance, not independent

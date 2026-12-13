@@ -1,4 +1,4 @@
-"""Device evidence producer (CLAUDE.md §2, §10, Phase 8 Step 3).
+"""Device evidence producer (Architecture.md §2, §10, Phase 8 Step 3).
 
 Per config/claim_registry.json's device.provisional_v0 entry:
 measurement_source=EMULATED_PROTOCOL, host_independence=SAME_HOST,
@@ -46,7 +46,7 @@ claim type: device.provisional_v0. trust dimension: Device.
 timestamp/provenance: caller-supplied window_id/claimed_at.
 expected polarity: +1 (higher raw = more trustworthy, per config/eis.v0.json).
 window binding: the handshake is a per-session check (re-announced per
-window like Model's, CLAUDE.md §10's "exactly one statement per registered
+window like Model's, Architecture.md §10's "exactly one statement per registered
 claim type per window"); the sequence/replay check is genuinely per-window,
 since each window's device-link message must carry its own sequence
 number.
@@ -151,7 +151,7 @@ def run_dtls_handshake(server_combined_pem: bytes, ca_cert_pem: bytes,
 class SequenceReplayGuard:
     """Sliding-window anti-replay check (see module docstring). Stateful
     per device-link identity -- the sensor contract explicitly permits
-    sensor-side state (CLAUDE.md §11 layout: 'sensors/ (6 pluggable,
+    sensor-side state (Architecture.md §11 layout: 'sensors/ (6 pluggable,
     sensor-side state permitted)'; §10: 'Sensors may hold state; sensors
     are not pure.')."""
 

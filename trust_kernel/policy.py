@@ -1,4 +1,4 @@
-"""Policy π (CLAUDE.md §4, §5): π(e) = ⊓_d crit_d(effective_d), stale ⇒ Safe.
+"""Policy π (Architecture.md §4, §5): π(e) = ⊓_d crit_d(effective_d), stale ⇒ Safe.
 The "π" stage of bands -> reduce -> CTPR -> π.
 
 Serves:
@@ -9,7 +9,7 @@ Serves:
       table is this property made concrete: crit_d(ℓ) for every (d, ℓ).
   T3 (fail-safe reachability) -- π(stale) = Safe by the stale branch;
       π(⊥) = Safe because every strict dimension (5 of 6, post L⁸→L⁶
-      relattice -- CLAUDE.md changelog 2026-07-19) floors at Safe on LOW,
+      relattice -- Architecture.md changelog 2026-07-19) floors at Safe on LOW,
       and min() over the 6 crit_d(LOW) values is therefore Safe.
 
 No I/O, no state, no clocks, no floats: this sits in π's call path (§11).
@@ -57,7 +57,7 @@ def crit(dimension: str, level: TrustLevel, strict: frozenset, lenient: frozense
     """crit_d: per-dimension criticality map (§4). Strict dimensions floor
     at Safe on LOW; lenient dimensions floor at Constrained on LOW. By
     monotonicity, crit(LOW)=Constrained for a lenient dimension forces
-    crit(MED) >= Constrained; CLAUDE.md does not state the MED case
+    crit(MED) >= Constrained; Architecture.md does not state the MED case
     explicitly, so this module resolves it by also mapping lenient-MED to
     Constrained (the simplest monotone completion: lenient dimensions floor
     at Constrained for anything short of HIGH). Flagged for PI confirmation

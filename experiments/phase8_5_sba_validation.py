@@ -8,7 +8,7 @@ BEFORE Phase 9. Produces the reportable results for the Phase 8.5 report:
   (2) CTPR on/off contrast at that alpha: predicted identical.
   (3) A basis-point wire-format quantization finding, discovered as a
       byproduct of (1): the alpha required by a tight session budget is
-      far below CLAUDE.md 8's basis-point (0..10000) rate granularity.
+      far below Architecture.md 8's basis-point (0..10000) rate granularity.
       This is a SEPARATE, orthogonal issue from the CTPR question --
       flagged, not silently worked around, and explicitly NOT something
       this pass resolves (it touches SS8's FROZEN wire schema).
@@ -21,7 +21,7 @@ BEFORE Phase 9. Produces the reportable results for the Phase 8.5 report:
   (7) Mutation kill rates: sba_validation/ (new code) and the frozen
       pure-core suite (unaffected by this pass).
 
-This driver, and everything it imports, does NOT modify CLAUDE.md. See
+This driver, and everything it imports, does NOT modify Architecture.md. See
 the Phase 8.5 report for the proposed (not applied) diff.
 
 Run: `python3 -m experiments.phase8_5_sba_validation` from the repo root
@@ -49,7 +49,7 @@ from trust_kernel import schema, sign
 ARTIFACTS_DIR = REPO_ROOT / "artifacts"
 PROVENANCE_DIR = REPO_ROOT / "provenance"
 
-WINDOW_PERIOD_S = 0.100  # CLAUDE.md 7: T = 100ms
+WINDOW_PERIOD_S = 0.100  # Architecture.md 7: T = 100ms
 SESSION_HOURS = 8
 WINDOWS_PER_SESSION = int(SESSION_HOURS * 3600 / WINDOW_PERIOD_S)  # 288,000
 
@@ -111,7 +111,7 @@ def real_dag_validation_at_budget(session_budget: float):
 def quantization_finding():
     """What session-level P(restrict) results from the SMALLEST nonzero
     per-claim alpha the current basis-point wire format can represent
-    (CLAUDE.md 8: rates are fixed-point basis points 0..10000, i.e. a
+    (Architecture.md 8: rates are fixed-point basis points 0..10000, i.e. a
     minimum nonzero rate of 1/10000)."""
     alpha_min = MIN_REPRESENTABLE_RATE
     p_window_safe = pm.naive_p_safe({d: alpha_min for d in STRICT})
@@ -122,12 +122,12 @@ def quantization_finding():
         "session_p_safe_at_min_alpha": session_p_safe,
         "note": (
             "Even the smallest nonzero per-claim alpha representable in the current basis-point "
-            "wire format (CLAUDE.md 8) yields a session-level halt probability of essentially 1.0 "
+            "wire format (Architecture.md 8) yields a session-level halt probability of essentially 1.0 "
             "over an 8h/288000-window session -- the wire format's rate granularity is far too coarse "
             "for any tight session-availability target, independent of CTPR entirely. This is a "
             "separate, orthogonal finding to the CTPR question this pass was asked to validate, not "
-            "something this pass resolves (it touches CLAUDE.md 8's FROZEN wire schema and would "
-            "require a separate PI-escalated change, CLAUDE.md 18)."
+            "something this pass resolves (it touches Architecture.md 8's FROZEN wire schema and would "
+            "require a separate PI-escalated change, Architecture.md 18)."
         ),
     }
 
@@ -151,7 +151,7 @@ def _synthetic_roc_and_thresholds(alpha: float, alpha2: float, beta_bp: int = MC
     """A 3-point ROC whose derive_thresholds() yields theta1=0 with
     FPR(theta1)=alpha exactly, and theta2=50 with FPR(theta2)=alpha2
     exactly (band_cap=HIGH) -- see the Phase 8.5 report for the
-    construction. Basis-point-quantized like the real system (CLAUDE.md
+    construction. Basis-point-quantized like the real system (Architecture.md
     8), so this also surfaces the (3) quantization effect if alpha is too
     small to round to a nonzero basis-point value."""
     alpha_bp = round(alpha * BP_SCALE)

@@ -1,4 +1,4 @@
-"""Canonical serialization (CLAUDE.md §8, §9): deterministic CBOR (RFC 8949
+"""Canonical serialization (Architecture.md §8, §9): deterministic CBOR (RFC 8949
 §4.2) restricted to major types 0-5 (unsigned int, negative int, byte
 string, text string, array, map). Floats and nulls are structurally
 inexpressible -- encode() raises rather than silently coercing them.

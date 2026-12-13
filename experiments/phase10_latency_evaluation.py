@@ -1,4 +1,4 @@
-"""Phase 10: latency evaluation (CLAUDE.md 7, 14).
+"""Phase 10: latency evaluation (Architecture.md 7, 14).
 
 Measures real per-stage and end-to-end latency on the real pipeline, at the
 measured config (config/eis.v1-measured.json), in two configurations:
@@ -31,7 +31,7 @@ preprocessing's filter step runs once over the whole continuous signal, not
 per-trial) -- they are measured and reported as batch costs, not per-trial
 ones, and are NOT folded into the per-trial "architecture total" (folding a
 one-time session cost into a per-window budget comparison would be
-apples-to-oranges against the 100ms recurring-window budget CLAUDE.md 7
+apples-to-oranges against the 100ms recurring-window budget Architecture.md 7
 actually specifies). This is stated plainly here rather than silently
 amortised into a misleading per-window number.
 
@@ -101,7 +101,7 @@ N_ACQ_FILT_REPEATS = 3  # session-level batch ops; a few repeats for variance on
 WINDOW_PERIOD_MS = schema.WINDOW_PERIOD_MS         # 100
 EVIDENCE_DEADLINE_MS = schema.EVIDENCE_DEADLINE_MS  # 60 (Delta(w))
 KERNEL_BUDGET_MS = schema.KERNEL_BUDGET_MS          # 5 (kappa)
-DECISION_PATH_BUDGET_MS = 67.0                      # CLAUDE.md 7: "Decision path <= 67ms of the 100ms window"
+DECISION_PATH_BUDGET_MS = 67.0                      # Architecture.md 7: "Decision path <= 67ms of the 100ms window"
 
 
 class Timer:
@@ -547,7 +547,7 @@ def check_budgets(baseline_stats, architecture_stats, fsi_stats):
         "evidence_generation_and_signing_le_delta_60ms_excl_fsi": lm.budget_compliance(admission_path_p99_ms, EVIDENCE_DEADLINE_MS),
         # Headline result: FSI's real per-window cost (a fresh swtpm quote,
         # measured, not assumed) folded in. This is the number that actually
-        # answers "does the real system meet CLAUDE.md 7's budgets" -- the
+        # answers "does the real system meet Architecture.md 7's budgets" -- the
         # excl_fsi checks above exist only because FSI's measurement loop is
         # structurally separate, not because FSI is exempt from the budget.
         "decision_path_le_67ms_INCLUDING_FSI": lm.budget_compliance(decision_path_p99_ms_incl_fsi, DECISION_PATH_BUDGET_MS),
@@ -651,7 +651,7 @@ def main():
     print(f"  overhead:            p50={overhead['p50_overhead_ms']:.3f}ms ({overhead_fraction['p50']:.4%} of 100ms) "
           f"p99={overhead['p99_overhead_ms']:.3f}ms ({overhead_fraction['p99']:.4%} of 100ms)")
 
-    print("\nBudget verification against CLAUDE.md 7's frozen timing parameters...", flush=True)
+    print("\nBudget verification against Architecture.md 7's frozen timing parameters...", flush=True)
     budgets = check_budgets(baseline_stats, architecture_stats, fsi_stats)
     for k, v in budgets.items():
         if isinstance(v, dict) and "violated" in v:

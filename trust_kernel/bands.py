@@ -1,4 +1,4 @@
-"""EIS v1 interpretation layer (CLAUDE.md §4): per-claim score -> band,
+"""EIS v1 interpretation layer (Architecture.md §4): per-claim score -> band,
 threshold derivation from ROC, and intra-dimension reduction ("bands" and
 "reduce" stages of bands -> reduce -> CTPR -> π).
 
@@ -52,7 +52,7 @@ EIS_SCHEMA_VERSION_V0 = 0  # implicit: no eis_schema_version field, bp fields
 EIS_SCHEMA_VERSION_V1 = 1  # explicit "eis_schema_version": 1, ppb fields
 
 # name -> (scale, alpha_key, beta_key, fpr_key, tpr_key). eis.v0.json has no
-# eis_schema_version field at all (never edited by this change -- CLAUDE.md
+# eis_schema_version field at all (never edited by this change -- Architecture.md
 # 13's six-config-hash discipline treats every historical verdict's
 # roc_config_hash as pointing at a specific, unmodified file; adding a
 # field to that file would be an in-place mutation of the very artifact
@@ -70,7 +70,7 @@ _FORMAT_TO_SCHEMA_VERSION = {
     "ppb": EIS_SCHEMA_VERSION_V1,
 }
 
-# CLAUDE.md §20's Tail-Floor Rule stable-label convention: whether a
+# Architecture.md §20's Tail-Floor Rule stable-label convention: whether a
 # claim's threshold at a given swept budget is a genuine point estimate
 # ("stable") or a conservative floor ("tail_floor"), or not yet derived at
 # all ("pending" -- the only legal value pre-Phase-9, since assigning
@@ -83,7 +83,7 @@ _FORMAT_TO_SCHEMA_VERSION = {
 # entirely and must stay byte-identical, so v0-shaped configs are never
 # required (or permitted) to carry it.
 RESOLUTION_STATUS_VALUES = {"pending", "stable", "tail_floor"}
-SWEPT_BUDGET_LABELS = ("0.1%", "1%", "5%")  # CLAUDE.md §20's three illustrative budgets
+SWEPT_BUDGET_LABELS = ("0.1%", "1%", "5%")  # Architecture.md §20's three illustrative budgets
 
 
 def detect_rate_format(raw: dict) -> str:
@@ -91,7 +91,7 @@ def detect_rate_format(raw: dict) -> str:
     top-level alpha_* field is present -- fail-closed: a config defining
     both (or neither) alpha field is ambiguous and rejected outright
     rather than guessed at, since silently picking one is exactly the kind
-    of silent reinterpretation CLAUDE.md 8 forbids for config edits.
+    of silent reinterpretation Architecture.md 8 forbids for config edits.
     A ppb-format config must additionally declare eis_schema_version
     explicitly and it must agree with the format actually used (the field
     names must not disagree with the declared version) -- this is the
@@ -260,7 +260,7 @@ def validate_eis_config(raw):
     (fpr_bp/tpr_bp), so eis.v0.json's validation behaviour is unchanged.
 
     Non-"bp" formats (eis.v1 and later) additionally require each claim to
-    carry a resolution_status entry (CLAUDE.md §20's Tail-Floor Rule
+    carry a resolution_status entry (Architecture.md §20's Tail-Floor Rule
     stable-label convention) -- fail-closed on missing, extra, or invalid
     budget keys/values, the same discipline as every other field here, so
     this field is validated (and therefore present in the canonical bytes

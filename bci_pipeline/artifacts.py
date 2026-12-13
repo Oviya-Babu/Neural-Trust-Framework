@@ -1,4 +1,4 @@
-"""Artifact detection (CLAUDE.md §2, §17a, Phase 7). Substrate only.
+"""Artifact detection (Architecture.md §2, §17a, Phase 7). Substrate only.
 
 Runtime measurement: peak-to-peak EOG amplitude, computed within a short
 sliding window over each trial epoch (not over the whole trial). EOG

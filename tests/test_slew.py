@@ -1,4 +1,4 @@
-"""Unit tests for enforcement/slew.py (CLAUDE.md §6, §7)."""
+"""Unit tests for enforcement/slew.py (Architecture.md §6, §7)."""
 
 import unittest
 
@@ -9,7 +9,7 @@ class SlewStepSizeGroundTruthTests(unittest.TestCase):
     """Hardcoded independently of the module's own constants -- same class
     of gap as the L-constant / GENESIS_PREV_HASH self-reference fixes."""
 
-    def test_step_sizes_match_claude_md_section_7(self):
+    def test_step_sizes_match_Architecture_md_section_7(self):
         self.assertEqual(MAX_SPEED_STEP_MM_S, 200)
         self.assertEqual(MAX_ACCEL_STEP_MM_S2, 100)
 

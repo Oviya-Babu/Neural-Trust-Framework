@@ -1,4 +1,4 @@
-"""Wire schema, T4 statement admission, and verdict issuance (CLAUDE.md §8,
+"""Wire schema, T4 statement admission, and verdict issuance (Architecture.md §8,
 §9, §10). Statement and Verdict objects per the FROZEN §8 schema; signing
 over canon.encode_tagged(domain, fields) so a statement's signed bytes can
 never be replayed as a verdict (§9: "sign over encode([domain_tag,
@@ -106,7 +106,7 @@ CLAIM_PROVENANCE_FIELDS = (
 
 
 def validate_claim_registry(raw):
-    """Fail-closed per CLAUDE.md §8/§13: a claim missing any provenance
+    """Fail-closed per Architecture.md §8/§13: a claim missing any provenance
     field -- including the three-field honesty tuple added for Phase 8
     (measurement_source, host_independence, forgeable_under_A_code) and its
     mandatory provenance_note -- must not load. This is what lets the

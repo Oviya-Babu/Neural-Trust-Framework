@@ -11,7 +11,7 @@ granularity.
 Explicitly NOT done here (per the task): no real ROC/threshold derivation
 (no attack data is used anywhere in this investigation -- only honest
 operation), no modification to the wire/statement schema, no change to
-CLAUDE.md, no start of Phase 9.
+Architecture.md, no start of Phase 9.
 
 Run: `.venv-pipeline/bin/python -m experiments.event_model_investigation`
 (needs bci_pipeline/ + sensors/ real dependencies; ~2 minutes per subject).

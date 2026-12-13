@@ -1,4 +1,4 @@
-"""Phase 7 pipeline orchestrator (CLAUDE.md §2, §17a). Substrate only: no
+"""Phase 7 pipeline orchestrator (Architecture.md §2, §17a). Substrate only: no
 evidence producers, no security instrumentation, no trust_kernel/
 enforcement/evidence_plane/observer calls anywhere in this module or the
 stages it composes.

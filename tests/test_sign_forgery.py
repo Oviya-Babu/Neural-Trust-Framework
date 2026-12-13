@@ -56,7 +56,7 @@ class IsolatedRForgeryIsImpossibleTests(unittest.TestCase):
     is forced to be prime-order too whenever the equation holds. Checked
     here over a deterministic search grid as a standing invariant -- if a
     future libsodium version ever changed this, this test would fail, and
-    CLAUDE.md §9's "the rule set is the spec, not the library" stance is
+    Architecture.md §9's "the rule set is the spec, not the library" stance is
     exactly why verify()'s own R-check does not rely on this fact holding.
     """
 
@@ -65,13 +65,13 @@ class IsolatedRForgeryIsImpossibleTests(unittest.TestCase):
         accepted = []
         for trial in range(6):
             seed_a0 = hashlib.sha256(
-                f"CLAUDE.md-9-forgery-isolate-R-impossibility-{trial}".encode()
+                f"Architecture.md-9-forgery-isolate-R-impossibility-{trial}".encode()
             ).digest()
             a0_pk, _ = sign.keypair_from_seed(seed_a0)
             a0_int = int.from_bytes(fs.derive_scalar(seed_a0), "little")
 
             r0_seed = hashlib.sha256(
-                f"CLAUDE.md-9-forgery-isolate-R-impossibility-r0-{trial}".encode()
+                f"Architecture.md-9-forgery-isolate-R-impossibility-r0-{trial}".encode()
             ).digest()
             r0 = int.from_bytes(r0_seed, "little") % sign.L
             r0_point = fs.scalarmult_base(r0.to_bytes(32, "little"))
@@ -93,7 +93,7 @@ class IsolatedRForgeryIsImpossibleTests(unittest.TestCase):
             accepted, [],
             "a mixed-order-R forgery was accepted against a valid A -- the "
             "impossibility argument in this test's docstring no longer "
-            "holds for the installed libsodium; escalate per CLAUDE.md §18 "
+            "holds for the installed libsodium; escalate per Architecture.md §18 "
             "before relying on the R-check's mutation coverage via stubs",
         )
 

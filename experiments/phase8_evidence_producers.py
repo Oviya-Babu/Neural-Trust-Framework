@@ -1,4 +1,4 @@
-"""Phase 8 Step 4-5 driver (CLAUDE.md §14): wires the six Phase-8 evidence
+"""Phase 8 Step 4-5 driver (Architecture.md §14): wires the six Phase-8 evidence
 producers (sensors/) to real BCIC IV 2a windows (bci_pipeline/, Phase 7)
 and runs them through the real T4 admission -> Trust Kernel -> policy ->
 enforcement path (trust_kernel/, enforcement/), end to end.
@@ -8,7 +8,7 @@ numpy/scipy/mne/moabb/pyriemann/cryptography, and this driver additionally
 shells out to real openssl/swtpm/tpm2-tools):
     .venv-pipeline/bin/python -m experiments.phase8_evidence_producers
 
-Scope, stated once here rather than scattered: under Position A (CLAUDE.md
+Scope, stated once here rather than scattered: under Position A (Architecture.md
 §3), every statement built here is software-forgeable by A_data/A_code
 like any other V1 evidence -- config/claim_registry.json's
 forgeable_under_A_code=TRUE on all six claims says this in the registry's
@@ -19,7 +19,7 @@ protocols; (ii) that those protocol-level attacks are actually caught,
 with real cryptography and a real (emulated) TPM/DTLS stack, not asserted;
 and (iii) restates, without re-deriving, T5's unconditional
 consequence-boundedness (Phase 5, already established and explicitly NOT
-provable from pi -- see CLAUDE.md §5's "T5 must never be proven from pi").
+provable from pi -- see Architecture.md §5's "T5 must never be proven from pi").
 It does NOT establish an adversarial bound on evidence integrity itself --
 that is exactly what Position A already rules out for V1.
 
@@ -73,7 +73,7 @@ MUTATION_SUITE_NOTE = (
     "(the pure-core kill-rate suite, tests/ discovery) -- sensors/ has no mutation harness of "
     "its own in this phase; its correctness evidence is the attack-case unit tests in "
     "tests_sensors/ (34/34 passing, see (ii) below), consistent with mutation testing being "
-    "scoped to the theorem-bearing pure core (CLAUDE.md 12)."
+    "scoped to the theorem-bearing pure core (Architecture.md 12)."
 )
 
 
@@ -238,7 +238,7 @@ def main():
         # (i) Reasoning correctness, part B: FSI/Device invalid-evidence attacks
         # on one real window's other four dimensions (Signal/Calibration/Model
         # held fixed and honest; only FSI or only Device is swapped for an
-        # attacked value -- Behaviour-Based Attack Framework, CLAUDE.md 3:
+        # attacked value -- Behaviour-Based Attack Framework, Architecture.md 3:
         # attack -> runtime behaviour -> measured observation -> evidence ->
         # trust -> policy, never a direct trust injection). A fresh window_id
         # range (20_000+), disjoint from the honest-windows loop above: reusing
@@ -312,7 +312,7 @@ def main():
         # a genuine, unmanipulated finding -- config/eis.v0.json's ROC/theta
         # config is still the Phase 2 placeholder, calibrated against
         # synthetic values, never fit to these producers' real output scale
-        # (that is explicitly Phase 9's job, CLAUDE.md 14). Because Signal is
+        # (that is explicitly Phase 9's job, Architecture.md 14). Because Signal is
         # a strict dimension, its real LOW alone already floors the verdict
         # to Safe in every real-data row above, which masks the FSI-strict
         # vs Device-lenient distinction this section exists to demonstrate --
@@ -320,7 +320,7 @@ def main():
         # Model at the SAME placeholder-healthy fixture Phase 3/5/6 already
         # use throughout this codebase (wf.healthy_signed_statement,
         # raw_measurement=100 -- still a real pass through band/reduce/CTPR/
-        # policy, not an injected trust value, CLAUDE.md 3's Behaviour-Based
+        # policy, not an injected trust value, Architecture.md 3's Behaviour-Based
         # Attack Framework), while FSI and Device remain exactly the same
         # real swtpm/DTLS statements used above. This isolates the one
         # variable this section is about.
@@ -348,7 +348,7 @@ def main():
                 "Real-data rows: Signal and Calibration's real raw_measurements (see honest_windows above) "
                 "are already LOW under config/eis.v0.json's still-placeholder ROC/theta config (calibrated "
                 "against synthetic values in Phase 2/3, never fit to real producer output -- Phase 9's job, "
-                "CLAUDE.md 14), so the verdict floors to Safe in all three real-data rows regardless of the "
+                "Architecture.md 14), so the verdict floors to Safe in all three real-data rows regardless of the "
                 "FSI/Device attack, which masks rather than demonstrates the CTPR/strict-vs-lenient point. "
                 "This is reported as found, not hidden. Controlled rows isolate that point: with Signal/"
                 "Calibration/Model held at the same placeholder-healthy fixture already used throughout "
@@ -360,7 +360,7 @@ def main():
                 "effective_dims. FSI and Model are both strict, so the verdict floors to Safe. The controlled_"
                 "device_invalid_cert_attack row floors Device alone (no CTPR edge touches it); Device is the "
                 "one LENIENT dimension, so the verdict floors only to Constrained, not Safe -- the strict/"
-                "lenient distinction (CLAUDE.md 4) as an actual verdict difference."
+                "lenient distinction (Architecture.md 4) as an actual verdict difference."
             ),
         }
 
@@ -384,14 +384,14 @@ def main():
             "fsi.provisional_v0": [
                 "replayed quote (stale quote against a new window's nonce) -> nonce/signature check fails (test_fsi_sensor.py:ReplayedQuoteAttackTests)",
                 "PCR mismatch (attacker boot-event after baseline pinned) -> detected via baseline comparison (PcrMismatchAttackTests)",
-                "missing quote -> producer emits nothing, per CLAUDE.md 10 (MissingQuoteTests)",
+                "missing quote -> producer emits nothing, per Architecture.md 10 (MissingQuoteTests)",
             ],
         },
     }
 
     # ================================================================
     # (iii) Consequence-boundedness: NOT re-derived here (T5 must never be
-    # proven from pi, CLAUDE.md 5) -- restated from Phase 5's existing,
+    # proven from pi, Architecture.md 5) -- restated from Phase 5's existing,
     # already-passing result.
     # ================================================================
     phase5_forcing_path = ARTIFACTS_DIR / "phase5_adversarial_forcing.json"
@@ -401,7 +401,7 @@ def main():
             "source": "experiments/phase5_enforcement.py (re-cited, not re-derived here)",
             "violation_count": phase5_forcing["violation_count"],
             "attack_class_count": phase5_forcing["attack_class_count"],
-            "note": "T5 must never be proven from pi (CLAUDE.md 5): under Position A the adversary forges "
+            "note": "T5 must never be proven from pi (Architecture.md 5): under Position A the adversary forges "
                     "everything, pi legitimately returns Normal, and any bound derived from the verdict is "
                     "circular. This row restates Phase 5's structural result (realise() never reads Ceil "
                     "from the verdict) rather than re-deriving it from this driver's six-producer pipeline.",

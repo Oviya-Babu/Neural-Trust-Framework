@@ -1,4 +1,4 @@
-"""Model evidence producer (CLAUDE.md §2, §9, §10, Phase 8 Step 2).
+"""Model evidence producer (Architecture.md §2, §9, §10, Phase 8 Step 2).
 
 Per config/claim_registry.json's model.provisional_v0 entry:
 measurement_source=EMULATED_PROTOCOL, host_independence=SAME_HOST,
@@ -52,7 +52,7 @@ in the signing record or on the wire means verify_artifact fails closed
 artifact with no corresponding signing record at all): rejected the same
 way as a hash mismatch -- there is no pinned hash to match against.
 Explicitly NOT caught: model poisoning during the training pipeline itself,
-before this artifact was ever signed (CLAUDE.md's no-detector class,
+before this artifact was ever signed (Architecture.md's no-detector class,
 documented in experiments/phase5_enforcement.py's ATTACK_CLASSES) -- this
 producer verifies artifact integrity after signing, not training-time
 provenance.

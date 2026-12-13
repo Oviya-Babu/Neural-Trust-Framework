@@ -1,4 +1,4 @@
-"""Ed25519 sign/verify per CLAUDE.md §9 (FROZEN rule set).
+"""Ed25519 sign/verify per Architecture.md §9 (FROZEN rule set).
 
 Serves T4 (verdict authenticity + freshness): two honest verifiers running
 this module against the same bytes must never disagree. That is why
