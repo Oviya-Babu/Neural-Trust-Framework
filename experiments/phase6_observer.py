@@ -1,4 +1,4 @@
-"""Phase 6 driver (CLAUDE.md §14): the Observer and ActuationFidelity
+"""Phase 6 driver (Architecture.md §14): the Observer and ActuationFidelity
 evidence.
 
 Produces the reportable results requested for Phase 6:

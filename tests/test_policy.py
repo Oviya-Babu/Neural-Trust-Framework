@@ -1,4 +1,4 @@
-"""Unit tests for trust_kernel/policy.py (CLAUDE.md §4, §5 T2/T3).
+"""Unit tests for trust_kernel/policy.py (Architecture.md §4, §5 T2/T3).
 
 Also builds the floor-dominance table (§12 reportable): for every
 dimension x every level, crit_d(level) is the floor that dimension alone

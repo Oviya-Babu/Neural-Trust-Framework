@@ -1,7 +1,7 @@
 {
   "consequence_boundedness": {
     "attack_class_count": 12,
-    "note": "T5 must never be proven from pi (CLAUDE.md 5): under Position A the adversary forges everything, pi legitimately returns Normal, and any bound derived from the verdict is circular. This row restates Phase 5's structural result (realise() never reads Ceil from the verdict) rather than re-deriving it from this driver's six-producer pipeline.",
+    "note": "T5 must never be proven from pi (Architecture.md 5): under Position A the adversary forges everything, pi legitimately returns Normal, and any bound derived from the verdict is circular. This row restates Phase 5's structural result (realise() never reads Ceil from the verdict) rather than re-deriving it from this driver's six-producer pipeline.",
     "source": "experiments/phase5_enforcement.py (re-cited, not re-derived here)",
     "violation_count": 0
   },
@@ -113,7 +113,7 @@
       "fsi.provisional_v0": [
         "replayed quote (stale quote against a new window's nonce) -> nonce/signature check fails (test_fsi_sensor.py:ReplayedQuoteAttackTests)",
         "PCR mismatch (attacker boot-event after baseline pinned) -> detected via baseline comparison (PcrMismatchAttackTests)",
-        "missing quote -> producer emits nothing, per CLAUDE.md 10 (MissingQuoteTests)"
+        "missing quote -> producer emits nothing, per Architecture.md 10 (MissingQuoteTests)"
       ],
       "model.provisional_v0": [
         "bit-flipped weights -> hash mismatch (tests_sensors/test_model_sensor.py:BitFlippedWeightsAttackTests)",
@@ -168,7 +168,7 @@
         "verdict": "Constrained"
       }
     ],
-    "note": "Real-data rows: Signal and Calibration's real raw_measurements (see honest_windows above) are already LOW under config/eis.v0.json's still-placeholder ROC/theta config (calibrated against synthetic values in Phase 2/3, never fit to real producer output -- Phase 9's job, CLAUDE.md 14), so the verdict floors to Safe in all three real-data rows regardless of the FSI/Device attack, which masks rather than demonstrates the CTPR/strict-vs-lenient point. This is reported as found, not hidden. Controlled rows isolate that point: with Signal/Calibration/Model held at the same placeholder-healthy fixture already used throughout Phase 3/5/6 (a real pass through band/reduce/CTPR/policy from raw_measurement=100, not an injected trust value), the controlled_fsi_pcr_mismatch_attack row shows FSI's raw_measurement flooring, which floors FSI's own band to LOW, which via CTPR (config/ctpr.json: FSI->Signal, FSI->Model, meet(child, g(FSI))) floors Signal's and Model's *effective* level to LOW even though their own raw measurements are unchanged -- CTPR dragging dependents down, observed in effective_dims. FSI and Model are both strict, so the verdict floors to Safe. The controlled_device_invalid_cert_attack row floors Device alone (no CTPR edge touches it); Device is the one LENIENT dimension, so the verdict floors only to Constrained, not Safe -- the strict/lenient distinction (CLAUDE.md 4) as an actual verdict difference.",
+    "note": "Real-data rows: Signal and Calibration's real raw_measurements (see honest_windows above) are already LOW under config/eis.v0.json's still-placeholder ROC/theta config (calibrated against synthetic values in Phase 2/3, never fit to real producer output -- Phase 9's job, Architecture.md 14), so the verdict floors to Safe in all three real-data rows regardless of the FSI/Device attack, which masks rather than demonstrates the CTPR/strict-vs-lenient point. This is reported as found, not hidden. Controlled rows isolate that point: with Signal/Calibration/Model held at the same placeholder-healthy fixture already used throughout Phase 3/5/6 (a real pass through band/reduce/CTPR/policy from raw_measurement=100, not an injected trust value), the controlled_fsi_pcr_mismatch_attack row shows FSI's raw_measurement flooring, which floors FSI's own band to LOW, which via CTPR (config/ctpr.json: FSI->Signal, FSI->Model, meet(child, g(FSI))) floors Signal's and Model's *effective* level to LOW even though their own raw measurements are unchanged -- CTPR dragging dependents down, observed in effective_dims. FSI and Model are both strict, so the verdict floors to Safe. The controlled_device_invalid_cert_attack row floors Device alone (no CTPR edge touches it); Device is the one LENIENT dimension, so the verdict floors only to Constrained, not Safe -- the strict/lenient distinction (Architecture.md 4) as an actual verdict difference.",
     "real_rows": [
       {
         "Device_raw": 100,

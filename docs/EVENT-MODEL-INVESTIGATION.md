@@ -1,6 +1,6 @@
 # Event-Counting Investigation — Prerequisite to Phase 9
 
-Status: **investigation report for PI review — CLAUDE.md not modified by this pass.**
+Status: **investigation report for PI review — Architecture.md not modified by this pass.**
 Code: `event_model/`, `tests_event_model/`, `harnesses/mutation_check_event_model.py`,
 `experiments/event_model_investigation.py`.
 Artifacts: `artifacts/event_model_investigation_report.json`,
@@ -8,7 +8,7 @@ Artifacts: `artifacts/event_model_investigation_report.json`,
 
 No real ROC/attack-derived thresholds were computed anywhere in this
 investigation (only honest operation was measured); the wire/statement
-schema and CLAUDE.md are unmodified; Phase 9 was not started.
+schema and Architecture.md are unmodified; Phase 9 was not started.
 
 ---
 
@@ -34,7 +34,7 @@ against the real pipeline, before anything is built on top of it.
 Real, continuous (not epoched) session-E EEG for subjects 1–3
 (BCIC IV 2a, hash-verified via `bci_pipeline.loader`), covering the full
 2321.6s / 23,207-window session per subject at the real 100ms hop
-(CLAUDE.md §7), with a 1.0s analysis window per hop (see
+(Architecture.md §7), with a 1.0s analysis window per hop (see
 `event_model/continuous_stream.py`'s docstring for why a longer analysis
 window is needed even though each measurement corresponds to one 100ms
 step). Per hop, computed **directly via the real, unmodified**
@@ -134,7 +134,7 @@ Rule fixed in advance (task specification, `event_model/temporal_stats.py`'s
 Normal windows at which fewer than 5% of measured inter-restriction gaps
 are shorter than D (percentile-boundary reading; the fully literal
 reading is vacuous at D=1 — flagged for PI confirmation, same pattern as
-CTPR's `g=identity`, CLAUDE.md §18).
+CTPR's `g=identity`, Architecture.md §18).
 
 | Subject | Claim | D | n episodes (merged) | mean episode length (windows) | mean gap (windows) |
 |---|---|---|---|---|---|
@@ -267,11 +267,11 @@ independent of episode-counting) as well. `alpha_bp`/`beta_bp` in
 `trust_kernel.bands.validate_roc_points`/`derive_thresholds` would need
 the same widening.
 
-**Why this stays out of the frozen crypto path (CLAUDE.md §18's
+**Why this stays out of the frozen crypto path (Architecture.md §18's
 escalation gate for §3/§4/§6/§9, not triggered by this proposal):**
 `config/eis.v0.json` is **hashed config** (`roc_config_hash`), consulted
 by the kernel to derive `θ1`/`θ2`/`band_cap` at load time — it is never
-part of a **signed wire statement** (CLAUDE.md §8's frozen schema:
+part of a **signed wire statement** (Architecture.md §8's frozen schema:
 `{schema_version, key_id, source_id, boundary, claim_type,
 raw_measurement, window_id, window_hash?, claimed_at, sig}`) or the
 **verdict**'s signed fields. `raw_measurement` itself (the one
@@ -288,7 +288,7 @@ this is not a retroactive reinterpretation risk); `trust_kernel/bands.py`'s
 `validate_roc_points`/`derive_thresholds` need their `BP_SCALE` constant
 generalized or parameterized; every existing test referencing
 `fpr_bp`/`tpr_bp`/`BP_SCALE` would need updating. This is exactly the
-kind of change CLAUDE.md §18 asks to be written up before being made, not
+kind of change Architecture.md §18 asks to be written up before being made, not
 a decision this investigation is authorized to make.
 
 ---
@@ -330,4 +330,4 @@ proceed to Phase 9's real ROC/threshold derivation on the current
 `config/eis.v0.json` rate representation; the §5 proposal (or an
 equivalent) needs PI review and a separate implementation pass first.
 
-CLAUDE.md is unmodified by this investigation.
+Architecture.md is unmodified by this investigation.

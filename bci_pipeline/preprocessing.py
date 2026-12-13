@@ -1,4 +1,4 @@
-"""Streaming acquisition -> signal processing (CLAUDE.md §2, §17a, Phase 7).
+"""Streaming acquisition -> signal processing (Architecture.md §2, §17a, Phase 7).
 Substrate only: this module does not touch trust_kernel/, enforcement/,
 evidence_plane/, or observer/, and emits no evidence.
 

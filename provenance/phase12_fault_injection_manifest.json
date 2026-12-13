@@ -39,7 +39,7 @@
     "n_honest_windows": 846
   },
   "seeds": {
-    "note": "sensor/kernel/artifact-publisher keys from named seeds; single real honest FSI quote and DTLS handshake reused across all windows (session-level, subject-invariant by construction, CLAUDE.md 20); swept-budget theta1/theta2/band_cap re-cited from Phase 9's artifact, not re-derived"
+    "note": "sensor/kernel/artifact-publisher keys from named seeds; single real honest FSI quote and DTLS handshake reused across all windows (session-level, subject-invariant by construction, Architecture.md 20); swept-budget theta1/theta2/band_cap re-cited from Phase 9's artifact, not re-derived"
   },
   "timestamp_utc": "2026-07-22T16:19:24.447728+00:00"
 }

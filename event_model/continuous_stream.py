@@ -1,5 +1,5 @@
 """Continuous (not epoched) real-signal sliding-window stream for the
-event-model investigation (prerequisite to Phase 9; CLAUDE.md not
+event-model investigation (prerequisite to Phase 9; Architecture.md not
 modified by this work). Reuses bci_pipeline.loader (hash-verified real
 data access), bci_pipeline.preprocessing's filter constants,
 bci_pipeline.pipeline.run_subject (for the real fitted tangent-space
@@ -12,21 +12,21 @@ here.
 Why this module exists rather than reusing bci_pipeline/preprocessing.py
 as-is: Phase 7's substrate is epoch-based (one 4s motor-imagery trial per
 epoch, cued by an event marker) -- it has no notion of a continuous
-100ms-window stream across a whole session (CLAUDE.md 7's window period),
+100ms-window stream across a whole session (Architecture.md 7's window period),
 which this investigation needs to measure temporal dependence between
 consecutive windows, including inter-trial periods. This module builds
 that stream by keeping the continuous concatenated Raw signal (instead of
 epoching it at fixed trial boundaries) and sliding a window across it.
 
 Analysis-window vs. hop distinction: each emitted "window" corresponds to
-one 100ms hop (CLAUDE.md 7's real window period), but the underlying
+one 100ms hop (Architecture.md 7's real window period), but the underlying
 spectral/covariance measurement needs more than 100ms of context to be
 numerically meaningful (100ms = 25 samples at 250Hz is too short for a
 stable Welch PSD or covariance estimate) -- so each hop's measurement is
 computed over a longer ANALYSIS window (default 1.0s) ending at that hop,
 a standard sliding-window-with-hop streaming-DSP pattern. This is a new
 methodological choice for this streaming investigation, not something
-CLAUDE.md or Phase 7/8 specifies (Phase 7/8's epoch-based substrate never
+Architecture.md or Phase 7/8 specifies (Phase 7/8's epoch-based substrate never
 needed it) -- flagged here rather than silently assumed uncontroversial.
 """
 
@@ -40,7 +40,7 @@ from bci_pipeline import preprocessing as bci_preprocessing
 from sensors import calibration_sensor, signal_sensor
 
 DEFAULT_ANALYSIS_WINDOW_S = 1.0
-DEFAULT_HOP_S = 0.100  # CLAUDE.md 7: T = 100ms
+DEFAULT_HOP_S = 0.100  # Architecture.md 7: T = 100ms
 
 
 def load_continuous_raw(subject: int, session_key: str, cache_dir=None, pins: dict = None):

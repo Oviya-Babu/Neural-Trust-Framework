@@ -1,4 +1,4 @@
-"""Phase 2 kernel-core driver (CLAUDE.md §14): bands -> reduce -> CTPR -> π,
+"""Phase 2 kernel-core driver (Architecture.md §14): bands -> reduce -> CTPR -> π,
 wired end-to-end against the provisional EIS config.
 
 Produces the three reportable artifacts (§12): the floor-dominance table,

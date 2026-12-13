@@ -1,4 +1,4 @@
-"""Enforcement Plane: envelope config, acceptance, and clamping (CLAUDE.md
+"""Enforcement Plane: envelope config, acceptance, and clamping (Architecture.md
 §6). Dumb, capability-gated actuator writer. Produces no evidence about
 itself. Its bound is computed independently of the verdict.
 

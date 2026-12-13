@@ -1,6 +1,6 @@
-"""NTF Runtime Monitor -- dashboard generator (Phase E, CLAUDE.md §16a /
+"""NTF Runtime Monitor -- dashboard generator (Phase E, Architecture.md §16a /
 this session's plan). Reference demonstration artifact, NOT a research
-contribution (CLAUDE.md §16a: "The dashboard is not a research
+contribution (Architecture.md §16a: "The dashboard is not a research
 contribution. It is a research demonstration artifact.").
 
 Aggregates every already-measured JSON artifact this repository has
@@ -114,10 +114,10 @@ def build_data():
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "architecture": {
             "name": "NTF Runtime Monitor",
-            "subtitle": "Neural Trust Framework -- runtime demonstration artifact (not a research contribution, CLAUDE.md §16a)",
+            "subtitle": "Neural Trust Framework -- runtime demonstration artifact (not a research contribution, Architecture.md §16a)",
             "dimensions": dimensions,
             "lattice_size": "3^6 = 729",
-            "kernel_terminology_note": "\"Runtime Trust Orchestrator\" and \"Trust Kernel\" name the same component (CLAUDE.md §2).",
+            "kernel_terminology_note": "\"Runtime Trust Orchestrator\" and \"Trust Kernel\" name the same component (Architecture.md §2).",
             "position_a": "Locked: all evidence including FSI is software-forgeable in V1. T5 rests entirely on enforcement-plane termination.",
             "ceil": ceil_cfg, "env": env_cfg,
         },
@@ -172,8 +172,8 @@ def build_data():
                      "pure_core_test_count": 234, "tests_sensors_count": 34,
                      "tests_attack_framework_count": 12},
         "manifests": manifests,
-        "claude_md": {
-            "sha256": _hash_file(REPO_ROOT / "CLAUDE.md"),
+        "Architecture_md": {
+            "sha256": _hash_file(REPO_ROOT / "Architecture.md"),
             "frozen_hash_recorded_at_sba_freeze": "3acda0e853af3f446ac7fb33567fed10 (md5, historical record -- see docs/PHASE9-MEASURED-ROC.md)",
         },
         "limitations": [
@@ -183,7 +183,7 @@ def build_data():
             "FSI and Device are ungrounded on this hardware class: EMULATED_PROTOCOL, FSI is boot-time-only, Device is off-path.",
             "Offline-evaluation boundary: emulated-protocol claims (Model/Device/FSI) resolve cleanly; measured-EEG claims (Signal/Calibration) cannot be sharply calibrated on trial-structured offline data.",
             "FSI's real per-window attestation cost (~60-83ms) exceeds Delta(w)=60ms and the 67ms decision-path budget when included -- resolved as a performance/deployability question, not a security one (docs/PHASE10-LATENCY-EVALUATION.md §4, docs/THREAT-MODEL.md §4).",
-            "Software-only: no hardware root of trust in V1, no clinical population, no live BCI hardware (CLAUDE.md §1).",
+            "Software-only: no hardware root of trust in V1, no clinical population, no live BCI hardware (Architecture.md §1).",
         ],
     }
     return data

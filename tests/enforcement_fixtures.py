@@ -1,5 +1,5 @@
 """Shared test helper for Phase 5 (enforcement plane): a dynamic guard that
-turns "the enforcer reads exactly five fields" (CLAUDE.md §6) into a live
+turns "the enforcer reads exactly five fields" (Architecture.md §6) into a live
 assertion instead of a documentation claim.
 """
 

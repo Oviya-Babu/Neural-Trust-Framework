@@ -1,4 +1,4 @@
-"""Phase 5 driver (CLAUDE.md §14): the enforcement plane and T5
+"""Phase 5 driver (Architecture.md §14): the enforcement plane and T5
 (consequence-boundedness).
 
 Produces the reportable results requested for Phase 5:
@@ -120,7 +120,7 @@ def run_structural_check():
 # (name, mechanism, description). mechanism "direct" = wf.issue_forged_verdict:
 # a validly-signed verdict declaring Normal is emitted with no honest
 # evidence behind it at all, modeling A_data's "compromises... the Trust
-# Kernel" capability (CLAUDE.md §3) -- the premise for this whole
+# Kernel" capability (Architecture.md §3) -- the premise for this whole
 # experiment ("π(state) is adversary-controlled").
 ATTACK_CLASSES = [
     ("replay", "direct",
@@ -178,7 +178,7 @@ def run_adversarial_forcing(kernel_pk, env, ceil):
             "violation": violation,
         })
 
-    # One honest-pipeline row for transparency: post-relattice (L^6, CLAUDE.md
+    # One honest-pipeline row for transparency: post-relattice (L^6, Architecture.md
     # 2026-07-19 changelog -- Context removed, it carried the deliberately-weak
     # detector that used to cap band_cap=MED and floor the honest verdict at
     # Constrained), the remaining six dimensions' provisional detectors clear

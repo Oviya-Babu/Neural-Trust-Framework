@@ -1,4 +1,4 @@
-"""Capability-gated actuator write authority (CLAUDE.md §6, §2 P4). A single
+"""Capability-gated actuator write authority (Architecture.md §6, §2 P4). A single
 unforgeable token is the sole authority to emit a command; it is held only
 by the enforcer. "Rejected/failed verdict ⇒ no token presented ⇒ no
 actuator write" -- clamp.accept_and_clamp() produces no envelope at all for
@@ -31,7 +31,7 @@ class ActuatorCapability:
 
 
 class SimulatedActuator:
-    """CLAUDE.md §2: 'Enforcement Plane -- dumb, capability-gated actuator
+    """Architecture.md §2: 'Enforcement Plane -- dumb, capability-gated actuator
     writer. Produces no evidence about itself.' Records only the commands it
     was actually authorised to accept; there is no path to append to
     history without presenting the exact capability object this actuator

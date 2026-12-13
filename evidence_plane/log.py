@@ -1,5 +1,5 @@
 """Evidence Plane: append-only, content-addressed, hash-chained log
-(CLAUDE.md §2, §8). Entries {seq, prev_hash, entry_hash, statement},
+(Architecture.md §2, §8). Entries {seq, prev_hash, entry_hash, statement},
 single writer.
 
 The chain is over entries, not statements: entry_hash = H(seq, prev_hash,

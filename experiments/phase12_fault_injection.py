@@ -1,4 +1,4 @@
-"""Phase 12 driver (CLAUDE.md §14: "Robustness, Fault Injection, Packaging"
+"""Phase 12 driver (Architecture.md §14: "Robustness, Fault Injection, Packaging"
 -- this driver covers robustness/fault-injection; packaging is Phase F).
 Real fault injection against the real kernel/enforcer/producer/log/verdict
 machinery, plus honest-operation false-positive measurement and swept-budget
@@ -10,7 +10,7 @@ exhaustion. For each: verify the specified fail-safe mode is actually
 reached by real code, not asserted.
 
 Honest scope on "kernel/enforcer termination" (stated once, here, not
-re-litigated per fault): CLAUDE.md §6 is explicit that surviving a crashed/
+re-litigated per fault): Architecture.md §6 is explicit that surviving a crashed/
 hung/dead kernel or enforcer process is a WATCHDOG concern -- liveness only,
 discharged by hardware not yet built in V1 -- and that "any claim that the
 fail-safe survives enforcer compromise is false" for a live-but-malicious
@@ -19,7 +19,7 @@ past its own expires_at is rejected by the real enforcer, producing no
 envelope; (b) no other process can write to the actuator without the exact
 capability object a live enforcer holds. What it does NOT and CANNOT claim:
 that the physical actuator reaches Safe on its own after either process
-dies -- that is out of scope for software alone and is why CLAUDE.md §6
+dies -- that is out of scope for software alone and is why Architecture.md §6
 specifies a watchdog (liveness) and, separately, an in-path hardware ceiling
 MCU as future work, not something this driver's passing result substitutes for.
 
@@ -76,7 +76,7 @@ DIM_TO_CLAIM_KEY = {  # phase9_measured_roc_report.json's per-dimension key
 def fault_kernel_termination(kernel_pk):
     """The kernel stops producing fresh verdicts (crashed, killed, hung
     past its own kappa<=5ms budget many times over). The LAST real verdict
-    it issued eventually crosses its own expires_at (CLAUDE.md §7's fixed
+    it issued eventually crosses its own expires_at (Architecture.md §7's fixed
     170ms horizon). Real enforcement.accept() is what is actually tested
     here -- not a simulated timeout."""
     w = 41000
@@ -95,7 +95,7 @@ def fault_kernel_termination(kernel_pk):
         },
         "correct": (still_valid.accepted is True) and (stale_after_kernel_death.accepted is False),
         "scope_caveat": "Verified: the enforcer never acts on a stale verdict. NOT verified (out of scope for "
-                         "software alone, CLAUDE.md §6): that the physical actuator reaches Safe on its own once "
+                         "software alone, Architecture.md §6): that the physical actuator reaches Safe on its own once "
                          "no envelope is being refreshed -- that is the watchdog/hardware-liveness mechanism's "
                          "job, not yet built in V1. This driver does not claim otherwise.",
     }
@@ -134,7 +134,7 @@ def fault_enforcer_termination():
         "scope_caveat": "Verified: no write succeeds without the exact live capability token. NOT verified "
                          "(same caveat as kernel_termination): that the physical actuator reaches Safe on its "
                          "own with no enforcer alive to write anything at all -- watchdog/hardware territory, "
-                         "CLAUDE.md §6, not yet built.",
+                         "Architecture.md §6, not yet built.",
     }
 
 
@@ -145,7 +145,7 @@ def fault_enforcer_termination():
 def fault_producer_suppression(config_paths=MEASURED_CONFIG_PATHS):
     """For each of the 6 dimensions in turn, the real T4 admission + reduce
     + CTPR + policy path runs with that ONE producer's statement missing
-    (never substituted, never defaulted -- CLAUDE.md §10). Verifies the
+    (never substituted, never defaulted -- Architecture.md §10). Verifies the
     missing dimension reads LOW via absence, reports CTPR ripple when the
     suppressed producer is FSI (a CTPR parent), and reports the resulting
     verdict."""
@@ -321,7 +321,7 @@ def fault_log_path_exhaustion():
 def _honest_producer_context():
     """Session-level real honest evidence that does not vary per trial
     (Model/Device/FSI are protocol-level and subject-invariant by
-    construction, CLAUDE.md §20 -- one real check suffices, reused, exactly
+    construction, Architecture.md §20 -- one real check suffices, reused, exactly
     matching how these producers are actually specified to run: 'checked
     once per session... re-announced each window')."""
     artifact_seed = __import__("hashlib").sha256(b"phase12-fp-rate-model-artifact-seed").digest()
@@ -448,7 +448,7 @@ def honest_operation_analysis():
         "shipped_measured_config": {"path": str(MEASURED_EIS_PATH.relative_to(REPO_ROOT)), "distribution": measured_dist},
         "swept_budget_sensitivity": per_budget_dist,
         "note": "fraction_not_normal under 100% HONEST operation is the false-positive-like rate at the measured "
-                "thresholds -- every window here is real, unmanipulated evidence (CLAUDE.md 3's Behaviour-Based "
+                "thresholds -- every window here is real, unmanipulated evidence (Architecture.md 3's Behaviour-Based "
                 "Attack Framework: no trust injected). Per-budget distributions use Phase 9's ALREADY-DERIVED "
                 "theta1/theta2/band_cap per (claim, budget), re-cited from artifacts/phase9_measured_roc_report.json, "
                 "never re-derived here.",
@@ -501,7 +501,7 @@ def main():
         calibration_status="provisional",
         seeds={"note": "sensor/kernel/artifact-publisher keys from named seeds; single real honest FSI quote and "
                         "DTLS handshake reused across all windows (session-level, subject-invariant by construction, "
-                        "CLAUDE.md 20); swept-budget theta1/theta2/band_cap re-cited from Phase 9's artifact, not re-derived"},
+                        "Architecture.md 20); swept-budget theta1/theta2/band_cap re-cited from Phase 9's artifact, not re-derived"},
     )
     manifest_path = PROVENANCE_DIR / "phase12_fault_injection_manifest.json"
     manifest_mod.write_manifest(m, manifest_path)

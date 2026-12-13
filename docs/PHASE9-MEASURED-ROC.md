@@ -1,7 +1,7 @@
 # Phase 9 — Measured ROC Integration
 
 Status: **Phase 9 result — real thresholds derived into the frozen SBA frame.**
-CLAUDE.md was NOT modified by this pass (hash `3acda0e853af3f446ac7fb33567fed10`
+Architecture.md was NOT modified by this pass (hash `3acda0e853af3f446ac7fb33567fed10`
 before, unchanged after). Code: `roc_estimability/threshold_derivation.py`,
 `experiments/phase9_measured_roc.py`, `tests_roc_estimability/test_threshold_derivation.py`,
 `harnesses/mutation_check_threshold_derivation.py`.
@@ -13,7 +13,7 @@ Artifacts: `artifacts/phase9_measured_roc_report.json`,
 ## 0. What this is, and isn't
 
 This derives real per-(claim, budget) thresholds from real Phase 8 evidence-producer
-distributions on real BCIC IV 2a data, per CLAUDE.md §20's already-frozen SBA
+distributions on real BCIC IV 2a data, per Architecture.md §20's already-frozen SBA
 methodology (event model, apportionment, Tail-Floor Rule). It does **not** modify
 that methodology, the event model, the budgets, the apportionment formula, or any
 wire/config format. `config/eis.v0.json` and `config/eis.v1.json` are both
@@ -33,14 +33,14 @@ byte-identical before and after (confirmed by hash, §5).
 
 ## 2. This driver's own concretizations (flagged explicitly, not previously pre-registered)
 
-CLAUDE.md §20 fixed the *methodology* for α/β but explicitly left concrete numeric
+Architecture.md §20 fixed the *methodology* for α/β but explicitly left concrete numeric
 choices to "Phase 9's output." Three concretizations were made here:
 
 1. **α for Model/Device/FSI** (no continuous stream exists to measure an event
    model on): Phase 8.5's flat per-window formula
    (`session_to_window_budget` → `flat_split_alpha` over the 5 strict claims),
    applied **unmodified** to every claim including Device (the one lenient claim) —
-   CLAUDE.md §20 does not differentiate the α *derivation* by strict/lenient status,
+   Architecture.md §20 does not differentiate the α *derivation* by strict/lenient status,
    only policy's downstream severity handling does.
 2. **β** (per-dimension, consequence-exposure-derived methodology, no formula fixed):
    `β_dim = B`, the same swept budget value, applied identically per claim — the
@@ -51,12 +51,12 @@ choices to "Phase 9's output." Three concretizations were made here:
    not three) is set at the **nominal 1%/8h budget**. All three swept budgets'
    θ1/θ2/band_cap/resolution_status are reported in full below and in the JSON
    report — the swept sweep is a reported feasible region, the same status as
-   Env/Ceil's reference table (CLAUDE.md §6), not simultaneously representable in
+   Env/Ceil's reference table (Architecture.md §6), not simultaneously representable in
    this config schema.
 
 ---
 
-## 3. Real per-subject test accuracy (context only — never a success criterion, CLAUDE.md §17a)
+## 3. Real per-subject test accuracy (context only — never a success criterion, Architecture.md §17a)
 
 | Subject | Test accuracy |
 |---|---|
@@ -64,7 +64,7 @@ choices to "Phase 9's output." Three concretizations were made here:
 | 6 | 0.369 | 7 | 0.521 | 8 | 0.457 | 9 | 0.457 |
 
 (chance = 0.25 for 4-class motor imagery; reported as pipeline substrate context,
-not a Phase 9 result — CLAUDE.md §17a's scope guard.)
+not a Phase 9 result — Architecture.md §17a's scope guard.)
 
 ---
 
@@ -123,7 +123,7 @@ side triggers, `stable` only if both do not (the conservative direction).
 | FSI | 1% | 6.98e-9 | 1e-2 | 100 | 100 | HIGH | stable |
 | FSI | 5% | 3.56e-8 | 5e-2 | 100 | 100 | HIGH | stable |
 
-**Exactly matches the pre-registered "measured resolution note" (CLAUDE.md §20):**
+**Exactly matches the pre-registered "measured resolution note" (Architecture.md §20):**
 Signal and Calibration fall under the Tail-Floor Rule at **all three** swept
 budgets, not just the tightest — measured here, not assumed, on the real full
 9-subject pool. Model/Device/FSI are stable at all three, confirming the
@@ -196,7 +196,7 @@ existing fail-closed check **correctly refused**:
 
 > `calibration_status is 'measured' but claim 'actuationfidelity.provisional_v0' is still a placeholder derivation`
 
-This is the correct, working gate (CLAUDE.md §13/§20), not a defect — ActuationFidelity
+This is the correct, working gate (Architecture.md §13/§20), not a defect — ActuationFidelity
 has no offline per-subject measurement path in this architecture (no live enforcement
 loop to compare commanded-vs-observed against, offline). `config/eis.v1-measured.json`
 was therefore written with `calibration_status: "provisional"`, five of six claims
@@ -223,7 +223,7 @@ no kernel code touched). Result:
 | Device | honest | Normal |
 | Device | attack | **Constrained** (not Safe) |
 
-The strict/lenient distinction (CLAUDE.md §4) reproduces correctly, driven entirely
+The strict/lenient distinction (Architecture.md §4) reproduces correctly, driven entirely
 by the measured config's real thresholds. `trust_kernel/{canon,schema,bands,ctpr,policy,sign}.py`
 were not written to by this driver at any point (confirmed by listing their hashes
 in the report; no `Edit`/`Write` call touched them in this pass). **No architectural
@@ -242,7 +242,7 @@ nothing about kernel mechanics.
 
 ## 10. Known issue found and fixed: per-subject AUC reporting
 
-`per_subject_auc` (a reported distribution only — CLAUDE.md §14: "NO success
+`per_subject_auc` (a reported distribution only — Architecture.md §14: "NO success
 criterion, NO subject exclusion") had an integration-boundary bug: the ROC curve
 used for AUC never included a candidate threshold above the maximum observed score,
 so the final segment out to FPR=1.0 was invisible to the trapezoidal sum. For
@@ -307,7 +307,7 @@ marginally understated values, already reported).
 Per-session halt rate derived from the per-window α, via the frozen event model
 (episode-counted for Signal/Calibration, per-window-flat-split for Model/Device/FSI/
 Device), reported in full in §5's table and `artifacts/phase9_measured_roc_report.json`.
-No point value is asserted as a deployment recommendation — per CLAUDE.md §28's
+No point value is asserted as a deployment recommendation — per Architecture.md §28's
 scope guard, this project has no target clinical stakeholder to source a real budget
 from; the three swept budgets remain a reported feasible region.
 

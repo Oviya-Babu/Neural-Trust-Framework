@@ -1,4 +1,4 @@
-"""Unit tests for enforcement/clamp.py (CLAUDE.md §5, §6)."""
+"""Unit tests for enforcement/clamp.py (Architecture.md §5, §6)."""
 
 import inspect
 import json

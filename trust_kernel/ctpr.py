@@ -1,11 +1,11 @@
-"""CTPR, Cross-Trust Propagation Rule (CLAUDE.md §4): effective_child =
+"""CTPR, Cross-Trust Propagation Rule (Architecture.md §4): effective_child =
 meet(child, g(parent)) for the two frozen edges FSI→Signal, FSI→Model. The
 "CTPR" stage of bands -> reduce -> CTPR -> π.
 
 g is monotone in the PARENT'S TRUST LEVEL, not confidence ("confidence is
 static per detector; g(confidence) would be a constant cap and propagation
 inert" -- §4). This module implements g as the identity map: the simplest
-function satisfying "monotone in the parent's level". CLAUDE.md does not
+function satisfying "monotone in the parent's level". Architecture.md does not
 pin down g's exact shape beyond monotonicity, so this is an explicit
 implementation choice flagged for PI confirmation per §18, not a verbatim
 spec formula -- adjacent to §17's already-open "dependency DAG beyond

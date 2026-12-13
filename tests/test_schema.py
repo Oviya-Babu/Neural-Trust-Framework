@@ -1,4 +1,4 @@
-"""Unit tests for trust_kernel/schema.py (CLAUDE.md §8, §9, §10 -- T4
+"""Unit tests for trust_kernel/schema.py (Architecture.md §8, §9, §10 -- T4
 statement admission and verdict issuance)."""
 
 import pathlib

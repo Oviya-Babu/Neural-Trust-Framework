@@ -1,4 +1,4 @@
-"""Asymmetric slew limiting on the realised envelope (CLAUDE.md §6, §7).
+"""Asymmetric slew limiting on the realised envelope (Architecture.md §6, §7).
 Tightening (a component decreasing) applies immediately and unlimited.
 Loosening (a component increasing) is rate-limited to <=200 mm/s and
 <=100 mm/s^2 per window. Safe(0,0) -> full realised Normal envelope

@@ -1,5 +1,5 @@
 """Mutation testing harness for sba_validation/ (Phase 8.5). Same
-technique and criterion as harnesses/mutation_check.py (CLAUDE.md 12: 100%
+technique and criterion as harnesses/mutation_check.py (Architecture.md 12: 100%
 kill rate, one full-repository-subset copy per mutant, exercised via
 `python3 -m unittest discover -s tests_sba`) -- kept as a SEPARATE harness
 rather than folding into mutation_check.py's own MUTANTS/COPY_DIRS, since

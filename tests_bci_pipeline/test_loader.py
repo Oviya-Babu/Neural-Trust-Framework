@@ -1,4 +1,4 @@
-"""Tests for bci_pipeline/loader.py (CLAUDE.md §17a, Phase 7).
+"""Tests for bci_pipeline/loader.py (Architecture.md §17a, Phase 7).
 
 Run with the pipeline venv, not the pure-core suite:
     .venv-pipeline/bin/python -m unittest discover -s tests_bci_pipeline

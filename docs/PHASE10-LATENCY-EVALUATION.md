@@ -1,7 +1,7 @@
 # Phase 10 — Latency Evaluation
 
 Status: **Phase 10 result — real measurement against the measured config.**
-CLAUDE.md, the kernel, enforcement semantics, crypto rules, and all frozen
+Architecture.md, the kernel, enforcement semantics, crypto rules, and all frozen
 config were not modified. Code: `latency/measurement.py`,
 `experiments/phase10_latency_evaluation.py`, `tests_latency/test_measurement.py`,
 `harnesses/mutation_check_latency.py`.
@@ -88,7 +88,7 @@ costs (§1) — this is the per-window, 4-producer decision-path overhead.
 
 ---
 
-## 4. Budget verification against CLAUDE.md §7's frozen parameters
+## 4. Budget verification against Architecture.md §7's frozen parameters
 
 | Check | Measured p99 | Budget | Margin | Violated? |
 |---|---|---|---|---|
@@ -127,13 +127,13 @@ present in already-frozen project artifacts — this is not a new argument
 invented to explain away the violation, it is what those artifacts already
 said before Phase 10 ran:
 
-1. CLAUDE.md §3, Position A (locked): *"all evidence including FSI is
+1. Architecture.md §3, Position A (locked): *"all evidence including FSI is
    software-forgeable in V1. CTPR therefore provides no adversarial bound in
    V1. T5 rests entirely on enforcement-plane termination."* Whatever cadence
    FSI's underlying quote mechanism runs at, it contributes zero adversarial
    bound either way — there is no security property that a faster or slower
    FSI cadence could strengthen or weaken.
-2. CLAUDE.md §5: *"T5 must never be proven from π... T5 is a property of the
+2. Architecture.md §5: *"T5 must never be proven from π... T5 is a property of the
    enforcement function's dependency structure."* T5 is the architecture's
    only unconditional guarantee, and it does not depend on any sensor's
    cadence, FSI included.
@@ -153,7 +153,7 @@ FSI's *replay*-detection property (a stale quote re-presented against the
 current window's nonce fails `checkquote`); a coarser-cadence design that
 decouples "acquire a fresh quote" from "sign a per-window statement" (cheap:
 statement signing alone measured 0.184ms p50, §5) is architecturally
-available as future engineering work (CLAUDE.md §16's pattern: specified,
+available as future engineering work (Architecture.md §16's pattern: specified,
 not built) and would need to preserve that nonce-freshness property to stay
 equivalent — it is deliberately **not** implemented here, since implementing
 and re-measuring it would change a reported result outside the
@@ -208,13 +208,13 @@ before proceeding with whatever arrived.
 
 - **Verdict still issued**: yes, in both cases — no exception, no stall.
 - **Hung dimension reads LOW**: yes — via `trust_kernel.bands.reduce_dimension()`'s
-  existing, unmodified "missing claim ⇒ LOW" semantics (CLAUDE.md §10), exercised
+  existing, unmodified "missing claim ⇒ LOW" semantics (Architecture.md §10), exercised
   end-to-end, not reimplemented for this test.
 - **Collection latency bounded by the deadline, not the hang duration**: yes —
   60.40 ms, not ~2000 ms. The hung thread is abandoned (`daemon=True`) once
   the shared budget elapses; nothing in the decision path ever joins it again.
 
-This demonstrates CLAUDE.md §7's invariant directly: "no unbounded wait
+This demonstrates Architecture.md §7's invariant directly: "no unbounded wait
 exists in the decision path... a missing statement is never waited for, it
 reads LOW... worst case = D + κ regardless of sensor behaviour." It does not
 modify `trust_kernel/` or `enforcement/` — the demonstration only decides

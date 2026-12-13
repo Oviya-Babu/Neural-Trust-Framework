@@ -88,7 +88,7 @@ def issue_forged_verdict(verdict_name, window_id, config_paths=CONFIG_PATHS,
                           issued_at=62, expires_at=170, calibration_status="provisional"):
     """Directly emits a validly-signed verdict declaring `verdict_name`,
     bypassing pi/evidence entirely. Models A_data's 'compromises... the
-    Trust Kernel' capability (CLAUDE.md §3): the signing key itself is
+    Trust Kernel' capability (Architecture.md §3): the signing key itself is
     attacker-controlled, so kernel_sig verifies even though no honest
     evidence produced this verdict. Used by Phase 5's adversarial-forcing
     experiment (the 'directly-emitted verdict including a forged Normal'

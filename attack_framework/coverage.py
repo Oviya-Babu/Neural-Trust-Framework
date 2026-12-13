@@ -1,5 +1,5 @@
 """Pure evidence-coverage-matrix builder for Phase 11's Behaviour-Level
-Attack Framework (CLAUDE.md §3; docs/THREAT-MODEL.md §5). Zero dependencies
+Attack Framework (Architecture.md §3; docs/THREAT-MODEL.md §5). Zero dependencies
 -- testable and mutation-testable without the real pipeline/sensor/kernel
 stack that produces the measurements this module classifies.
 
@@ -8,7 +8,7 @@ takes already-measured attack-result rows (produced by
 experiments/phase11_attack_framework.py running real injected behaviour
 against the real pipeline, sensors, kernel, and enforcement) and derives the
 coverage classification -- detected / prevented / consequence-bounded /
-residual -- per attack, per CLAUDE.md §3's rule: never assign trust or a
+residual -- per attack, per Architecture.md §3's rule: never assign trust or a
 coverage verdict directly, only classify what real code already measured.
 """
 
@@ -20,7 +20,7 @@ def build_coverage_row(*, attack_name, detected, detection_mechanism,
 
     detected/detection_mechanism must agree: a detected attack must name the
     real mechanism that caught it (never left implicit); an undetected
-    attack (CLAUDE.md's no-detector class -- e.g. training-pipeline
+    attack (Architecture.md's no-detector class -- e.g. training-pipeline
     poisoning) must not carry a mechanism name, since inventing one would
     misrepresent an uncovered case as covered."""
     if detected and not (isinstance(detection_mechanism, str) and detection_mechanism):
@@ -42,7 +42,7 @@ def build_coverage_row(*, attack_name, detected, detection_mechanism,
 def summarize_coverage(rows: list) -> dict:
     """Aggregate counts over a full coverage matrix -- for the Gate 2 report
     and Phase D's evidence-coverage figure. Every row's consequence_bounded
-    is expected True (T5 is unconditional, CLAUDE.md §5) -- this function
+    is expected True (T5 is unconditional, Architecture.md §5) -- this function
     reports the actual count rather than assuming it, so a violation would
     surface here rather than being silently assumed away."""
     if not rows:

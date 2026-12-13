@@ -1,6 +1,6 @@
 """Mutation testing harness for roc_estimability/stability.py (ROC-
 estimability diagnostic, prerequisite to Phase 9's cohort decision). Same
-technique and criterion as harnesses/mutation_check.py (CLAUDE.md 12: 100%
+technique and criterion as harnesses/mutation_check.py (Architecture.md 12: 100%
 kill rate) -- kept as a separate harness scoped to roc_estimability/ +
 tests_roc_estimability/, no dependency on trust_kernel/ (this module is
 pure statistics, like event_model/ and sba_validation/).

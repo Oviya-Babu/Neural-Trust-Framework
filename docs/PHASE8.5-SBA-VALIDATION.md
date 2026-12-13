@@ -1,6 +1,6 @@
 # Phase 8.5 — SBA (Session Budget Allocation) Validation
 
-Status: **validation report for PI review — CLAUDE.md not modified by this pass.**
+Status: **validation report for PI review — Architecture.md not modified by this pass.**
 Code: `sba_validation/`, `tests_sba/`, `harnesses/mutation_check_sba.py`,
 `experiments/phase8_5_sba_validation.py`.
 Artifacts: `artifacts/phase8_5_sba_validation_report.json`,
@@ -28,7 +28,7 @@ At window *w*, claim *d*'s **raw** trust level `L_d(w) ∈ {LOW, MED, HIGH}`
 is a random variable under honest (non-adversarial) operation, with
 
 ```
-P(L_d = LOW)  = α_d                  (FPR at θ1, by construction: CLAUDE.md §4)
+P(L_d = LOW)  = α_d                  (FPR at θ1, by construction: Architecture.md §4)
 P(L_d = MED)  = α2_d − α_d           (α2_d := FPR at θ2 ≥ α_d)
 P(L_d = HIGH) = 1 − α2_d
 ```
@@ -160,7 +160,7 @@ applicable.
 Per §1's conclusion, **no correction is required for the system as
 specified today.** The following is derived so that if the DAG grows to
 include a cross-severity edge, the correct methodology is already on
-record (CLAUDE.md §18: redesign only on demonstrated necessity — this is
+record (Architecture.md §18: redesign only on demonstrated necessity — this is
 that necessity, pre-derived, not yet triggered).
 
 **General principle — apportion across the ancestor closure of the strict
@@ -217,7 +217,7 @@ above by the standard inclusion-exclusion argument for independent events.
 ## 3. Empirical validation
 
 Nominal validation input: **B = 1% per 8h session** (288,000 windows at
-10 Hz, CLAUDE.md §7) — a test fixture only, not a deployment
+10 Hz, Architecture.md §7) — a test fixture only, not a deployment
 recommendation (per the task's explicit instruction).
 
 ### 3.1 Real DAG at the nominal budget
@@ -250,7 +250,7 @@ the two formulations genuinely diverge.
 
 A byproduct of computing §3.1's numbers: the required α (~7×10⁻⁹) is
 **five orders of magnitude below** the smallest nonzero rate the current
-wire format can express (`CLAUDE.md §8`: rates are basis points, 0..10000
+wire format can express (`Architecture.md §8`: rates are basis points, 0..10000
 → minimum nonzero rate = 1×10⁻⁴). Using the *smallest representable*
 nonzero α (0.0001) for all five strict claims instead:
 
@@ -264,9 +264,9 @@ nonzero α (0.0001) for all five strict claims instead:
 question**: at current basis-point granularity, *no* claim can be
 configured tight enough to hold *any* of the swept session budgets
 (§4) — the system would restrict almost every session, regardless of
-CTPR. This touches CLAUDE.md §8 (FROZEN wire schema) and is **explicitly
+CTPR. This touches Architecture.md §8 (FROZEN wire schema) and is **explicitly
 out of scope for this pass** — flagged for separate PI escalation
-(CLAUDE.md §18), not silently worked around.
+(Architecture.md §18), not silently worked around.
 
 ### 3.4 Monte Carlo injection cross-check (real code path)
 
@@ -352,9 +352,9 @@ has the fix ready.
 
 ---
 
-## 6. Proposed CLAUDE.md diff — for review only, NOT applied
+## 6. Proposed Architecture.md diff — for review only, NOT applied
 
-No SBA section currently exists in CLAUDE.md; nothing above required
+No SBA section currently exists in Architecture.md; nothing above required
 changing any FROZEN section (§3, §4, §6, §9 untouched). The only proposed
 change is the pre-registered scope-clarification sentence, for §20/§28 —
 **neither section exists yet either**; this diff assumes they will be
@@ -371,5 +371,5 @@ against current content:
 > parametrically in the same manner as the reference Ceil values. The
 > methodology — not a particular budget value — is pre-registered."
 
-**This diff is not applied.** CLAUDE.md is unchanged by this pass, per the
+**This diff is not applied.** Architecture.md is unchanged by this pass, per the
 explicit gate on this task.

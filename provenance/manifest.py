@@ -1,4 +1,4 @@
-"""Run-manifest construction (CLAUDE.md §13): every experiment run emits a
+"""Run-manifest construction (Architecture.md §13): every experiment run emits a
 manifest of config+hash, git commit+dirty-state, parameters, seeds,
 hardware/OS, timestamps, and generated artifact hashes, so that "no figure
 enters the dissertation that cannot be regenerated from its manifest by one

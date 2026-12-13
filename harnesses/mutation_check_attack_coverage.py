@@ -1,6 +1,6 @@
 """Mutation testing harness for attack_framework/coverage.py (Phase 11's
 attack framework). Same technique and criterion as harnesses/mutation_check.py
-(CLAUDE.md §12: 100% kill rate), scoped to attack_framework/ + tests_attack_framework/.
+(Architecture.md §12: 100% kill rate), scoped to attack_framework/ + tests_attack_framework/.
 """
 
 import pathlib

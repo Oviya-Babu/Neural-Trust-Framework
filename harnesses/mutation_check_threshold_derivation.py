@@ -1,6 +1,6 @@
 """Mutation testing harness for roc_estimability/threshold_derivation.py
 (Phase 9's real, non-ephemeral threshold derivation). Same technique and
-criterion as harnesses/mutation_check.py (CLAUDE.md 12: 100% kill rate),
+criterion as harnesses/mutation_check.py (Architecture.md 12: 100% kill rate),
 scoped to roc_estimability/ + tests_roc_estimability/ like
 harnesses/mutation_check_roc_estimability.py.
 """

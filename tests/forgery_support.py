@@ -4,7 +4,7 @@ that isolate a single §9 structural check, for tests/test_sign_forgery.py.
 Every point/scalar operation here goes through libsodium's own C-backed
 primitives (crypto_scalarmult_ed25519_base_noclamp, crypto_core_ed25519_add)
 or is plain modular integer arithmetic on already-decoded scalars -- no
-Ed25519 curve arithmetic is reimplemented, consistent with CLAUDE.md §9.
+Ed25519 curve arithmetic is reimplemented, consistent with Architecture.md §9.
 
 Background: libsodium's verification checks encode(s*B - h*A) == R exactly
 (not up to cofactor). Whenever A has prime order L, s*B - h*A is confined to

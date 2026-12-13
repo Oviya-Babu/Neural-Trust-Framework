@@ -1,4 +1,4 @@
-"""Phase 7 driver (CLAUDE.md §14, §17a): BCI pipeline substrate, end-to-end.
+"""Phase 7 driver (Architecture.md §14, §17a): BCI pipeline substrate, end-to-end.
 
 Run with the pipeline venv, not the plain interpreter (bci_pipeline/ has
 real numpy/scipy/mne/moabb dependencies -- see requirements-bci_pipeline.txt):

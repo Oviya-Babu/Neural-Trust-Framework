@@ -303,8 +303,8 @@ The session-availability budget governing α, the consequence-exposure budget go
 
 ## Environment & Workspace Rules
 
-- Never create, expose, or reference paths, folders, filenames, variables, or artifacts containing the names "Claude", "Anthropic", or any Claude-specific workspace identifiers.
-- Never use temporary directories such as `/tmp/claude-*` or include Claude-generated UUIDs in commands, examples, logs, or documentation.
+- Never create, expose, or reference paths, folders, filenames, variables, or artifacts containing the names "Architecture", "Anthropic", or any Architecture-specific workspace identifiers.
+- Never use temporary directories such as `/tmp/Architecture-*` or include Architecture-generated UUIDs in commands, examples, logs, or documentation.
 - Use project-relative paths (e.g., `./trust_kernel/`, `./tests/`, `./artifacts/`) or generic paths (e.g., `/tmp/project/`) instead.
 - All generated commands, scripts, and documentation must be tool-agnostic and reproducible on any machine.
 - Do not expose internal workspace structure or execution environment in outputs.

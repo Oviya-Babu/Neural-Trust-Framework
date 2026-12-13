@@ -1,4 +1,4 @@
-"""Phase 3 driver (CLAUDE.md §14): T4 statement admission + verdict
+"""Phase 3 driver (Architecture.md §14): T4 statement admission + verdict
 issuance, wired against the fixed §10 verification order.
 
 Produces the T4 failure-mode table (§12 reportable): a baseline all-valid
@@ -14,7 +14,7 @@ falsifiable -- it exercises real signature verification, real canonical
 encoding, and the actual fixed verification order, and it can come out
 wrong (a bug could route a violation through a different step, or fail to
 reject it at all). This is the first genuinely new number in the sense
-CLAUDE.md's milestone table originally used that phrase for Phase 3.
+Architecture.md's milestone table originally used that phrase for Phase 3.
 
 T4 freshness is honest-evidence-conditional under Position A (§3): an
 adversary who owns the host forges kernel_sig and controls all clocks, so

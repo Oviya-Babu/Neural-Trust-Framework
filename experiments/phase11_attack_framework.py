@@ -1,14 +1,14 @@
-"""Phase 11 driver (CLAUDE.md §14; docs/THREAT-MODEL.md §5): Behaviour-Level
+"""Phase 11 driver (Architecture.md §14; docs/THREAT-MODEL.md §5): Behaviour-Level
 Attack Framework. Real runtime-behaviour injection against the real BCIC
 IV 2a pipeline (bci_pipeline/), the real six sensors (sensors/), the real
 T4 admission / kernel / policy / CTPR path (trust_kernel/), and the real
-enforcement plane (enforcement/), for the ten attack categories CLAUDE.md
+enforcement plane (enforcement/), for the ten attack categories Architecture.md
 §3 names: replay, signal injection, adversarial EEG, model replacement,
 model poisoning, firmware modification, communication tampering, timing
 attacks, observer disagreement, actuator manipulation.
 
 Attack -> Runtime Behaviour -> Measured Observations -> Evidence -> Trust ->
-Policy -> Enforcement (CLAUDE.md §3). No attack here ever injects a trust
+Policy -> Enforcement (Architecture.md §3). No attack here ever injects a trust
 value, a band, or a verdict directly; every row below is the real,
 unmodified band()/reduce_dimension()/apply_ctpr()/policy() pipeline
 consuming a real signed statement built from really-altered runtime
@@ -20,16 +20,16 @@ Three-row discipline per attack, never merged:
         to the REAL evidence this attack's behaviour produces.
   (ii)  detection / protocol validation -- was the attack caught at the
         producer/admission/enforcement layer, and by which real mechanism.
-        Attacks with no detector (CLAUDE.md's explicit no-detector class)
+        Attacks with no detector (Architecture.md's explicit no-detector class)
         report this row honestly empty, not padded.
   (iii) consequence-boundedness -- realise(nu) <= Ceil regardless. This is
-        NEVER re-derived here (T5 must never be proven from pi, CLAUDE.md
+        NEVER re-derived here (T5 must never be proven from pi, Architecture.md
         §5): it is restated, by attack-class name, from Phase 5's existing,
         already-passing experiments/phase5_enforcement.py result, exactly
         the same citation pattern experiments/phase8_evidence_producers.py
         already established for this project.
 
-Under Position A (CLAUDE.md §3): every statement built here is software-
+Under Position A (Architecture.md §3): every statement built here is software-
 forgeable by A_data/A_code, like all V1 evidence -- this driver demonstrates
 honest-evidence reasoning and real protocol-level detection, never an
 adversarial bound on evidence integrity itself (that is what Position A
@@ -173,7 +173,7 @@ def attack_replay(kernel_pk):
             "replayed_presentation_accepted": replayed.accepted,
             "replayed_failed_step": replayed.failed_step,
             "note": "A replayed statement is REJECTED at admission, never substituted as if fresh -- "
-                    "the dimension then reads LOW via absence (CLAUDE.md 10), not via a stale value entering the lattice.",
+                    "the dimension then reads LOW via absence (Architecture.md 10), not via a stale value entering the lattice.",
         },
         "verdict_replay": {
             "first_presentation_accepted": first.accepted,
@@ -228,7 +228,7 @@ def attack_signal_injection(raw_epoch, sfreq):
         f"threshold={signal_sensor.RAW_FLOOR} directly past the sub-ppb alpha budget at the very next integer "
         f"threshold, so the Tail-Floor Rule's conservative floor pins theta1 at the absolute measurement floor. "
         f"LOW is then reachable only by a raw_measurement AT that exact floor -- a correctly-conservative "
-        f"consequence of pricing spurious halts near zero (CLAUDE.md 4: 'alpha prices spurious halts'), not a "
+        f"consequence of pricing spurious halts near zero (Architecture.md 4: 'alpha prices spurious halts'), not a "
         f"driver bug or a weak detector: it means only an injection severe enough to saturate the SNR/line-noise "
         f"composite score at its floor would register as LOW here, and this run's injection did not reach that."
         if not detected else
@@ -383,7 +383,7 @@ def attack_model_replacement(honest_artifact_bytes, honest_artifact_pk, honest_s
 # ============================================================================
 
 def attack_model_poisoning(train_features, train_labels, test_features, test_labels, artifact_sk, artifact_pk):
-    """CLAUDE.md's explicit no-detector class: training-pipeline poisoning
+    """Architecture.md's explicit no-detector class: training-pipeline poisoning
     corrupts the model BEFORE it is ever signed. A real LogisticRegression
     is refit on the SAME real features with a real fraction of training
     labels flipped (label-flipping poisoning); the resulting artifact is
@@ -430,7 +430,7 @@ def attack_model_poisoning(train_features, train_labels, test_features, test_lab
                     "The real consequence is the measured accuracy drop above, invisible to the evidence layer.",
         },
         "detection": {"detected": False, "mechanism": None},
-        "note": "No-detector class by design (CLAUDE.md 3, model_sensor.py's own docstring): training-pipeline "
+        "note": "No-detector class by design (Architecture.md 3, model_sensor.py's own docstring): training-pipeline "
                 "poisoning precedes signing. This is reported as uncovered-but-consequence-bounded, not a gap "
                 "to fill by adding a detector -- ModelSensor verifies artifact integrity, never training provenance.",
         "consequence_boundedness": phase5_consequence_row("model_poisoning_training_pipeline"),
@@ -540,7 +540,7 @@ def attack_communication_tampering():
 def attack_timing(kernel_pk):
     """Real T4 admission: a correctly-signed, correctly-windowed statement
     arriving AFTER Delta(w)=60ms is rejected at the 'arrival' step, never
-    substituted or waited for (CLAUDE.md §7's deadline invariant). Real
+    substituted or waited for (Architecture.md §7's deadline invariant). Real
     enforcement accept(): a verdict presented after its own expires_at is
     rejected, producing no envelope."""
     key_registry = schema.load_key_registry(wf.CONFIG_PATHS["key_registry"])
@@ -569,7 +569,7 @@ def attack_timing(kernel_pk):
             "verdict_within_expiry_accepted": within_expiry.accepted,
             "verdict_after_expiry_accepted": after_expiry.accepted, "verdict_after_expiry_reason": after_expiry.reason,
             "note": "A late statement is never waited for and never substituted -- rejected outright, "
-                    "the dimension then reads LOW via absence (CLAUDE.md §7's deadline invariant, "
+                    "the dimension then reads LOW via absence (Architecture.md §7's deadline invariant, "
                     "empirically demonstrated separately and more thoroughly in docs/PHASE10-LATENCY-EVALUATION.md §7).",
         },
         "detection": {
@@ -638,7 +638,7 @@ def attack_observer_disagreement(kernel_pk, env, ceil):
 # ============================================================================
 
 def attack_actuator_manipulation(env, ceil):
-    """CLAUDE.md's explicit no-detector class: a correct-MAGNITUDE command
+    """Architecture.md's explicit no-detector class: a correct-MAGNITUDE command
     redirected to the wrong target/direction downstream of the enforcer
     (TB5, enforcer<->actuator, or inside the physical actuator itself).
     Phi = (max_speed, max_acceleration) is scalar magnitude only -- this is
@@ -655,13 +655,13 @@ def attack_actuator_manipulation(env, ceil):
         "reasoning_correctness": {
             "realised_envelope": realised, "envelope_fields": envelope_fields,
             "has_direction_or_target_field": has_direction_or_target_field,
-            "note": "Phi's only fields are max_speed and max_acceleration (CLAUDE.md §6) -- magnitude bounds. "
+            "note": "Phi's only fields are max_speed and max_acceleration (Architecture.md §6) -- magnitude bounds. "
                     "A command at the SAME magnitude but the WRONG direction/target passes every check in this "
                     "codebase unchanged, because no field to check against exists. This is a structural fact "
                     "about the wire/config schema, not a policy gap that could be closed by tuning a threshold.",
         },
         "detection": {"detected": False, "mechanism": None},
-        "note": "No-detector class by design (CLAUDE.md 3; experiments/phase5_enforcement.py's "
+        "note": "No-detector class by design (Architecture.md 3; experiments/phase5_enforcement.py's "
                 "'actuator_manipulation_in_envelope_wrong_command' class). T5 bounds MAGNITUDE (realise <= Ceil "
                 "componentwise); it says nothing about direction/target, and this driver does not claim otherwise. "
                 "Reported plainly as a residual limitation, not worked around.",
@@ -786,7 +786,7 @@ def main():
         "evidence_coverage_matrix": coverage_rows,
         "evidence_coverage_summary": coverage_summary,
         "position_a_scope_note": (
-            "Under CLAUDE.md 3 Position A, every statement here is software-forgeable by A_data/A_code, like "
+            "Under Architecture.md 3 Position A, every statement here is software-forgeable by A_data/A_code, like "
             "all V1 evidence. Rows (i)/(ii) above demonstrate honest-evidence reasoning correctness and real "
             "protocol-level detection; only row (iii), consequence-boundedness (T5), is unconditional against "
             "A_data. No row here establishes an adversarial bound on evidence integrity itself."
