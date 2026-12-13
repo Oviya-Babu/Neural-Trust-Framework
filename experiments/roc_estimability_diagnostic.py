@@ -33,7 +33,7 @@ INVESTIGATION.md) -- it does not load or hash the config file, since doing
 so is irrelevant to a diagnostic that never derives or persists a
 threshold.
 
-Per-claim honest/attack sample construction (behaviour-level, per CLAUDE.md
+Per-claim honest/attack sample construction (behaviour-level, per Architecture.md
 section 3's attack framework -- never a directly-injected trust value):
 
   Signal (REAL): honest = measure_signal_quality() on each real session-E
@@ -275,7 +275,7 @@ def build_fsi_samples_once():
             result = fsi_sensor.evaluate_quote(session, baseline, quote, nonce)
             attack.append(result["raw_measurement"])
         # attack case 3 (missing quote) is definitionally not a raw_measurement
-        # sample -- CLAUDE.md 10: "a sensor that cannot measure emits
+        # sample -- Architecture.md 10: "a sensor that cannot measure emits
         # nothing" -- so it contributes no sample here, by design.
 
     return honest, attack

@@ -1,7 +1,7 @@
 {
   "_provenance": {
     "source": "RFC 8032 §7.1, \"Test Vectors for Ed25519\" (https://www.rfc-editor.org/rfc/rfc8032.txt)",
-    "note": "Fetched verbatim from the RFC text. Used as positive controls: canonical, full-order R and A, canonical S -- exactly the domain CLAUDE.md §9 accepts. 'seed' is the 32-byte Ed25519 private key seed (RFC 8032's 'SECRET KEY' field); libsodium's crypto_sign_seed_keypair derives the same 64-byte signing key and public key from it as the RFC's own key generation."
+    "note": "Fetched verbatim from the RFC text. Used as positive controls: canonical, full-order R and A, canonical S -- exactly the domain Architecture.md §9 accepts. 'seed' is the 32-byte Ed25519 private key seed (RFC 8032's 'SECRET KEY' field); libsodium's crypto_sign_seed_keypair derives the same 64-byte signing key and public key from it as the RFC's own key generation."
   },
   "cases": [
     {

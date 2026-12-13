@@ -1,4 +1,4 @@
-# CLAUDE.md §11: the pure core (trust_kernel/, evidence_plane/, enforcement/,
+# Architecture.md §11: the pure core (trust_kernel/, evidence_plane/, enforcement/,
 # observer/) has zero runtime dependencies. bci_pipeline/ is explicitly not
 # part of that core -- it is the Phase 7 signal-processing substrate, and
 # real EEG signal processing genuinely needs these. Install into a separate

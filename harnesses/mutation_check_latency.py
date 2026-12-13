@@ -1,6 +1,6 @@
 """Mutation testing harness for latency/measurement.py (Phase 10's latency
 evaluation). Same technique and criterion as harnesses/mutation_check.py
-(CLAUDE.md 12: 100% kill rate), scoped to latency/ + tests_latency/.
+(Architecture.md 12: 100% kill rate), scoped to latency/ + tests_latency/.
 """
 
 import pathlib

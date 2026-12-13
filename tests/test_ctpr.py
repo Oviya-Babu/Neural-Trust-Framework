@@ -1,4 +1,4 @@
-"""CTPR propagation conformance (CLAUDE.md §12: "CTPR 18/18").
+"""CTPR propagation conformance (Architecture.md §12: "CTPR 18/18").
 
 Exhaustive over the 2 frozen edges (FSI->Signal, FSI->Model) x 3 FSI levels
 x 3 child levels = 18 combinations. Machine-checked implementation

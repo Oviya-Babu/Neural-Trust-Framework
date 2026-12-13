@@ -2059,7 +2059,7 @@ z
      <use xlink:href="#DejaVuSans-8" transform="translate(3621.71875 0)"/>
      <use xlink:href="#DejaVuSans-60" transform="translate(3716.734375 0)"/>
     </g>
-    <!-- (not a point value - - CLAUDE.md §28) -->
+    <!-- (not a point value - - Architecture.md §28) -->
     <g style="fill: #0b0b0b" transform="translate(184.220625 31.922578) scale(0.12 -0.12)">
      <defs>
       <path id="DejaVuSans-26" d="M 4122 4306 
@@ -2331,7 +2331,7 @@ L 96.64 96.403828
    </g>
   </g>
   <g id="text_32">
-   <!-- Source: artifacts/phase9_measured_roc_report.json | Generated: 2026-07-22 16:34 UTC | Illustrative research parameters, no clinical stakeholder (CLAUDE.md §28) -->
+   <!-- Source: artifacts/phase9_measured_roc_report.json | Generated: 2026-07-22 16:34 UTC | Illustrative research parameters, no clinical stakeholder (Architecture.md §28) -->
    <g style="fill: #52514e" transform="translate(7.2 380.881055) scale(0.065 -0.065)">
     <defs>
      <path id="DejaVuSans-1d" d="M 750 794 

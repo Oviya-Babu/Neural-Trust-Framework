@@ -1,5 +1,5 @@
 """Pure statistics for the event-model investigation (prerequisite to
-Phase 9; CLAUDE.md not modified by this work). No real-data dependency --
+Phase 9; Architecture.md not modified by this work). No real-data dependency --
 operates on any numeric or boolean sequence; tested against synthetic
 sequences with known properties in tests_event_model/. This module makes
 NO threshold/ROC decisions of its own -- it measures whatever binary or
@@ -91,7 +91,7 @@ def percentile_debounce_interval(gaps, percentile: float = 5.0) -> int:
     shorter than 1), which would make the rule vacuous and 'the resulting
     D varies with the data' meaningless. This function instead implements
     the standard, non-trivial percentile-boundary reading -- flagged here
-    for PI confirmation (CLAUDE.md 18's pattern for an underspecified
+    for PI confirmation (Architecture.md 18's pattern for an underspecified
     formula, e.g. CTPR's g=identity), not silently assumed to be obviously
     correct.
 

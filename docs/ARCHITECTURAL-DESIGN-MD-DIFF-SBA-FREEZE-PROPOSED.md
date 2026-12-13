@@ -1,13 +1,13 @@
-# Proposed CLAUDE.md diff — SBA methodology freeze (§20/§28)
+# Proposed Architecture.md diff — SBA methodology freeze (§20/§28)
 
 **SUPERSEDED — APPLIED, in an expanded form, by a later pass. This
 document is kept as a historical record of the first (unapplied) draft;
 it did not include the ROC-estimability diagnostic or the Tail-Floor Rule,
 neither of which existed yet when this was written. The version that was
-actually applied to CLAUDE.md — §20 expanded with the Tail-Floor Rule,
+actually applied to Architecture.md — §20 expanded with the Tail-Floor Rule,
 the measured per-claim cohort assignment, and the stable-label convention,
 plus §28 extended to cover Tail-Floor-Rule conservative floors — is
-recorded in `docs/CLAUDE-MD-DIFF-SBA-FREEZE-APPLIED.md`. CLAUDE.md's md5
+recorded in `docs/Architecture-MD-DIFF-SBA-FREEZE-APPLIED.md`. Architecture.md's md5
 changed from `bd3990f25199177fd5d5bbfb6cce539b` (the hash noted below,
 current when this draft was written) to `065e8649b7a0fdf71f400823da5a3576`
 (current after the applied pass) — confirmed to differ only by the
@@ -15,13 +15,13 @@ changelog line, the §17 pointer, and the new §20/§28 sections.**
 
 Original draft below, unmodified, for reference only:
 
-**NOT APPLIED [at the time this was written]. CLAUDE.md on disk is unchanged (md5 `bd3990f25199177fd5d5bbfb6cce539b`,
+**NOT APPLIED [at the time this was written]. Architecture.md on disk is unchanged (md5 `bd3990f25199177fd5d5bbfb6cce539b`,
 confirmed at the time this diff was drafted). This file is the review
 artifact; the PI applies it (or amends it) by hand.**
 
 Three changes, all additive except one line in §17. Nothing in §3
 (threat model), §4 (trust model), §6 (enforcement), or §9 (crypto rules)
-is touched — no CLAUDE.md §18 escalation is triggered by content, though
+is touched — no Architecture.md §18 escalation is triggered by content, though
 this whole pass is itself the PI-directed escalation for the record.
 
 Numbering note: §19 and §21–§27 do not exist yet. §20 and §28 are used

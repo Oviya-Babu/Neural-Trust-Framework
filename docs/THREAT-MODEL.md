@@ -1,11 +1,11 @@
 # Threat Model (FROZEN)
 
-Status: **consolidated reference.** Named in CLAUDE.md §11's required `docs/`
+Status: **consolidated reference.** Named in Architecture.md §11's required `docs/`
 layout; did not exist as a standalone document before this pass (Phase A
 audit finding, documentation drift, category ii — fixed here). This is
-CLAUDE.md §3 restated in one place with its consequences traced through the
+Architecture.md §3 restated in one place with its consequences traced through the
 rest of the architecture; it introduces no new claim, and it is frozen —
-changes require PI escalation per CLAUDE.md §18.
+changes require PI escalation per Architecture.md §18.
 
 ## 1. Two adversaries — do not collapse them
 
@@ -105,7 +105,7 @@ consequence-bounded with no detection claim — per §3's partition, that is the
 expected, correct outcome for an honest-evidence-conditional mechanism facing
 forgeable evidence, not a gap to be filled by adding a detector.
 
-## 6. Never claimed (restated from CLAUDE.md §1)
+## 6. Never claimed (restated from Architecture.md §1)
 
 Intent verification; end-to-end security; any trust value as a calibrated
 probability; SIL certification; clinical readiness; statistical independence

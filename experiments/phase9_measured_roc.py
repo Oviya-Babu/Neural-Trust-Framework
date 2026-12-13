@@ -1,14 +1,14 @@
-"""Phase 9: measured ROC integration (CLAUDE.md 14, 20).
+"""Phase 9: measured ROC integration (Architecture.md 14, 20).
 
-The SBA (Session Budget Allocation) methodology is FROZEN (CLAUDE.md 20/28,
+The SBA (Session Budget Allocation) methodology is FROZEN (Architecture.md 20/28,
 hash 3acda0e853af3f446ac7fb33567fed10 at the time this driver was written).
 This file derives real thresholds INTO that locked frame -- it does not
 modify the event model, the apportionment formula, the Tail-Floor Rule, or
-any config format. No wire/signed schema field changes (CLAUDE.md 8/9
+any config format. No wire/signed schema field changes (Architecture.md 8/9
 untouched); confirmed by the same source-hash technique
 experiments/eis_v1_precision_validation.py already established.
 
-Cohort design, per CLAUDE.md 20's per-claim cohort table (not deviated
+Cohort design, per Architecture.md 20's per-claim cohort table (not deviated
 from):
   - Model, Device, FSI: ROC derived from the held-out {4-9} cohort.
   - Signal, Calibration: ROC derived from the full 9-subject pool.
@@ -29,7 +29,7 @@ module (roc_estimability/stability.py) is deliberately ephemeral and must
 never return a threshold.
 
 alpha (per claim, per swept budget): Signal/Calibration use the event
-model (CLAUDE.md 20's episode_alpha = B / N_onsets), with N_onsets measured
+model (Architecture.md 20's episode_alpha = B / N_onsets), with N_onsets measured
 fresh here across the FULL 9-subject pool via
 event_model.continuous_stream (docs/EVENT-MODEL-INVESTIGATION.md measured
 only subjects 1-3; Phase 9's Signal/Calibration cohort is the full 9-subject
@@ -39,22 +39,22 @@ Model/Device/FSI have no continuous stream to measure event structure on
 docs/EVENT-MODEL-INVESTIGATION.md section 1.1 already states) -- they use
 Phase 8.5's per-window flat-split formula instead
 (sba_validation.probability_model.session_to_window_budget +
-flat_split_alpha over the 5 strict claims), applied unmodified (CLAUDE.md
+flat_split_alpha over the 5 strict claims), applied unmodified (Architecture.md
 20: "alpha applied unmodified per claim, undiscounted for CTPR
 propagation"), which Phase 8.5 already proved is exact (not merely a
 bound) for the deployed FSI-strict-parent DAG. Device (the one lenient
 claim) is assigned the SAME flat-split numeric alpha as the strict claims
--- CLAUDE.md 20 does not differentiate the alpha DERIVATION by
+-- Architecture.md 20 does not differentiate the alpha DERIVATION by
 strict/lenient status (only policy's downstream severity handling does),
 so this is the flat, undifferentiated reading. Flagged explicitly here as
 this driver's own concretization, not previously pre-registered.
 
-beta (per dimension, per swept budget): CLAUDE.md 20 fixes the
+beta (per dimension, per swept budget): Architecture.md 20 fixes the
 CONSEQUENCE-EXPOSURE-DERIVED methodology but not a concrete numeric
 formula (deliberately delegated: "Feasibility-region values ... remain
 outputs of Phase 9"). This driver's concretization: beta_dim = B, the same
 swept budget value, applied identically per claim -- the simplest
-"identical illustrative-sweep treatment as alpha" CLAUDE.md 20's Note
+"identical illustrative-sweep treatment as alpha" Architecture.md 20's Note
 explicitly permits, legitimate specifically because T5 severs beta from
 the hazard probability (beta does not have to certify safety here).
 Flagged explicitly, not silently assumed.
@@ -63,12 +63,12 @@ Config transition: emits config/eis.v1-measured.json (NEW file --
 config/eis.v0.json and config/eis.v1.json are BOTH left byte-identical,
 same versioning discipline as the eis.v0 -> eis.v1 step). calibration_status
 is attempted at 'measured'; trust_kernel.bands.validate_eis_config()'s
-existing fail-closed check (CLAUDE.md 13) is expected to REFUSE this,
+existing fail-closed check (Architecture.md 13) is expected to REFUSE this,
 because ActuationFidelity remains an unmeasured placeholder claim -- this
 is demonstrated, not routed around: config/eis.v1-measured.json is written
 with calibration_status left at 'provisional', and the refusal is recorded
 in the report as the correct, working gate, exactly as
-CLAUDE.md 20 anticipates ("The validator must refuse the measured flip if
+Architecture.md 20 anticipates ("The validator must refuse the measured flip if
 any derivation is still placeholder").
 
 Run (needs the pipeline venv):
@@ -119,12 +119,12 @@ SWEPT_BUDGETS = [("0.1%", 0.001), ("1%", 0.01), ("5%", 0.05)]
 N_BOOT = 1000
 BOOTSTRAP_SEED = 20260721  # same seed as the estimability diagnostic, for continuity
 
-WINDOW_PERIOD_S = 0.100  # CLAUDE.md 7
+WINDOW_PERIOD_S = 0.100  # Architecture.md 7
 SESSION_HOURS = 8
 WINDOWS_PER_SESSION = int(SESSION_HOURS * 3600 / WINDOW_PERIOD_S)  # 288,000
 N_STRICT_CLAIMS = 5  # Signal, Model, Calibration, FSI, ActuationFidelity (crit_table.json)
 
-DEBOUNCE_PERCENTILE = 5.0  # CLAUDE.md 20's pre-committed event-model debounce percentile
+DEBOUNCE_PERCENTILE = 5.0  # Architecture.md 20's pre-committed event-model debounce percentile
 
 CLAIM_KEY = {
     "Signal": "signal.provisional_v0", "Model": "model.provisional_v0",
@@ -395,7 +395,7 @@ def main():
 
 def _per_subject_auc(claim, cohort, subjects_honest, subjects_attack):
     """Trapezoidal AUC per subject from that subject's own honest/attack
-    samples -- a DISTRIBUTION to report (CLAUDE.md 14/'never a success
+    samples -- a DISTRIBUTION to report (Architecture.md 14/'never a success
     criterion'), never used to exclude a subject or steer alpha/beta.
 
     td.build_roc_points() deliberately has no sentinel ABOVE the maximum
@@ -432,9 +432,9 @@ def build_measured_config(claim_results: dict) -> dict:
 
     # Pick the nominal (middle) swept budget as the single deployed
     # operating point -- config/eis.v1.json's schema (one global alpha_ppb/
-    # beta_ppb, CLAUDE.md 20) can only encode one point at a time; the full
+    # beta_ppb, Architecture.md 20) can only encode one point at a time; the full
     # 3-budget sweep is reported (above, per (claim,budget)) exactly like
-    # Env/Ceil's reference-value table (CLAUDE.md 6), not point-derived.
+    # Env/Ceil's reference-value table (Architecture.md 6), not point-derived.
     # This driver's own concretization -- flagged, not silently assumed.
     nominal_label, nominal_budget = SWEPT_BUDGETS[1]
     assert nominal_label == "1%"
@@ -455,13 +455,13 @@ def build_measured_config(claim_results: dict) -> dict:
 
     measured = {
         "_comment": (
-            "Phase 9 (CLAUDE.md 14/20) measured ROC config. eis_schema_version and rate "
+            "Phase 9 (Architecture.md 14/20) measured ROC config. eis_schema_version and rate "
             "representation (ppb) unchanged from config/eis.v1.json (a REPRESENTATION-only "
             "predecessor whose ROC/theta was still the Phase 2 placeholder) -- this file's ROC "
             "curves are real, derived from Phase 8 evidence-producer distributions on real BCIC "
             "IV 2a data (Model/Device/FSI: held-out subjects 4-9; Signal/Calibration: full "
             "9-subject pool), per docs/PHASE9-MEASURED-ROC.md. alpha_ppb/beta_ppb below are the "
-            "operating point at the nominal 1%/8h swept budget (CLAUDE.md 20's three swept "
+            "operating point at the nominal 1%/8h swept budget (Architecture.md 20's three swept "
             "budgets {0.1%,1%,5%} are a reported feasible region, not simultaneously "
             "representable in this single-operating-point config schema; full per-(claim,budget) "
             "theta1/theta2/band_cap/resolution_status are in the Phase 9 report/manifest, not "
@@ -493,7 +493,7 @@ def build_measured_config(claim_results: dict) -> dict:
     raw_from_disk, derived = bands_mod.load_eis_config(path)
 
     # Known-good hashes as of the resolution_status hash-coverage correction
-    # (docs/CLAUDE-MD-DIFF-SBA-FREEZE-APPLIED.md's "Correction" section) --
+    # (docs/Architecture-MD-DIFF-SBA-FREEZE-APPLIED.md's "Correction" section) --
     # a stronger check than "unchanged relative to this function's own
     # start", since it catches a change introduced anywhere earlier in this
     # same driver run too, not just within build_measured_config().

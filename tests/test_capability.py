@@ -1,4 +1,4 @@
-"""Unit tests for enforcement/capability.py (CLAUDE.md §2 P4, §6)."""
+"""Unit tests for enforcement/capability.py (Architecture.md §2 P4, §6)."""
 
 import unittest
 

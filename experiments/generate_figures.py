@@ -1,4 +1,4 @@
-"""Figure/table generation (CLAUDE.md §13, Phase D of this session's plan):
+"""Figure/table generation (Architecture.md §13, Phase D of this session's plan):
 renders every figure/table named in the Phase D task list from the
 ALREADY-GENERATED, already-measured JSON artifacts in artifacts/ -- this
 script performs no measurement, no derivation, and touches no frozen
@@ -14,7 +14,7 @@ needs neither of those, only matplotlib over already-computed JSON).
 
 Every figure/table is stamped with a provenance caption: source artifact
 path(s), calibration_status where applicable, and generation timestamp --
-CLAUDE.md §13's rule ("no figure enters the dissertation that cannot be
+Architecture.md §13's rule ("no figure enters the dissertation that cannot be
 regenerated from its manifest by one command") applies to every output here.
 
 Color palette: reused verbatim from the validated reference palette (dataviz
@@ -170,7 +170,7 @@ def table_floor_dominance():
     for (r, c), cell in tbl.get_celld().items():
         if r > 0 and c > 0:
             cell.get_text().set_color("white")
-    _caption(ax, ["artifacts/phase2_floor_dominance.json"], "Machine-checked implementation conformance, not independent empirical validation (CLAUDE.md §12)")
+    _caption(ax, ["artifacts/phase2_floor_dominance.json"], "Machine-checked implementation conformance, not independent empirical validation (Architecture.md §12)")
     _save(fig, "table_floor_dominance")
 
 
@@ -198,7 +198,7 @@ def table_ctpr():
     ax.set_ylim(0, max(totals) * 1.3)
     ax.set_ylabel("cases matching expected meet(child, g(FSI))")
     ax.set_title(f"CTPR propagation: {n_match}/{len(rows)} cases correct")
-    _caption(ax, ["artifacts/phase2_ctpr_table.json"], "Machine-checked implementation conformance (CLAUDE.md §12)")
+    _caption(ax, ["artifacts/phase2_ctpr_table.json"], "Machine-checked implementation conformance (Architecture.md §12)")
     _save(fig, "fig_ctpr_propagation")
 
 
@@ -265,7 +265,7 @@ def fig_roc_curves():
     fig.subplots_adjust(hspace=0.55, wspace=0.35, bottom=0.13, top=0.9)
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     fig.text(0.01, 0.02, f"Source: artifacts/phase9_measured_roc_report.json | Generated: {ts} | "
-                          f"calibration_status: provisional (CLAUDE.md §14)", fontsize=6.5, color=TEXT_SECONDARY, ha="left", va="bottom")
+                          f"calibration_status: provisional (Architecture.md §14)", fontsize=6.5, color=TEXT_SECONDARY, ha="left", va="bottom")
     _save(fig, "fig_roc_curves")
 
 
@@ -306,10 +306,10 @@ def fig_budget_feasibility():
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("α (per-claim, apportioned from session-availability budget)")
     ax.set_ylabel("β (per-dimension, consequence-exposure-derived)")
-    ax.set_title("Swept feasible region across the three illustrative budgets {0.1%, 1%, 5%}\n(not a point value -- CLAUDE.md §28)")
+    ax.set_title("Swept feasible region across the three illustrative budgets {0.1%, 1%, 5%}\n(not a point value -- Architecture.md §28)")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     fig.subplots_adjust(bottom=0.22)
-    _caption(ax, ["artifacts/phase9_measured_roc_report.json"], "Illustrative research parameters, no clinical stakeholder (CLAUDE.md §28)")
+    _caption(ax, ["artifacts/phase9_measured_roc_report.json"], "Illustrative research parameters, no clinical stakeholder (Architecture.md §28)")
     _save(fig, "fig_budget_feasibility_region")
 
 

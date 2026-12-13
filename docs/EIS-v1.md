@@ -1,9 +1,9 @@
 # EIS v1 — Evidence Interpretation Layer
 
-Status: **consolidated reference.** Named in CLAUDE.md §11's required `docs/`
+Status: **consolidated reference.** Named in Architecture.md §11's required `docs/`
 layout; did not exist as a standalone document before this pass (Phase A
 audit finding, documentation drift, category ii — fixed here). Every claim
-below is already established and frozen elsewhere (CLAUDE.md §4/§8/§13/§20,
+below is already established and frozen elsewhere (Architecture.md §4/§8/§13/§20,
 `trust_kernel/bands.py`, `docs/PHASE9-MEASURED-ROC.md`,
 `docs/EVENT-MODEL-INVESTIGATION.md`); this document adds no new claim, it
 consolidates them into one place.
@@ -22,9 +22,9 @@ s = pol × raw_measurement                (lower = more attack-like, uniformly)
 band(s) = LOW if s<θ1; MED if s<θ2; else HIGH,  then ⊓ band_cap
 ```
 
-`α` and `β` are the only hand-set values anywhere in interpretation (CLAUDE.md
+`α` and `β` are the only hand-set values anywhere in interpretation (Architecture.md
 §4). Every per-claim threshold is *derived* from measured ROC via
-`derive_thresholds()` — never hand-assigned (CLAUDE.md §11, §15).
+`derive_thresholds()` — never hand-assigned (Architecture.md §11, §15).
 
 ## 2. Two formats, one formula: eis.v0 → eis.v1
 
@@ -34,7 +34,7 @@ band(s) = LOW if s<θ1; MED if s<θ2; else HIGH,  then ⊓ band_cap
 | Marker | no `eis_schema_version` field, `alpha_bp` present | `eis_schema_version: 1`, `alpha_ppb` present |
 | `resolution_status` | absent (not a v0 concept) | required per claim, keyed by swept budget |
 
-This is a **representation-only** change (CLAUDE.md §20): `score()`,
+This is a **representation-only** change (Architecture.md §20): `score()`,
 `band()`, `reduce_dimension()`, and `derive_thresholds()`'s formula are scale-
 parametric and byte-identical in effect across both formats —
 `trust_kernel/bands.detect_rate_format()` fail-closed-detects which format a
@@ -46,7 +46,7 @@ unrepresentable in basis points (min nonzero rate 1e-4) — see
 
 ## 3. `resolution_status` — estimation vs. representation
 
-Two different limits, kept structurally separate (CLAUDE.md §20):
+Two different limits, kept structurally separate (Architecture.md §20):
 
 - **Representation** (this document, §2): can a rate be *expressed* at all in
   the config's fixed-point scale.
@@ -64,7 +64,7 @@ Editing it changes `roc_config_hash` exactly as editing a threshold would —
 it is not silently editable, it is simply not part of the enforcement-path
 five fields (§ENFORCEMENT-v1.md §2).
 
-**Tail-Floor Rule** (CLAUDE.md §20, full text there): when a threshold's
+**Tail-Floor Rule** (Architecture.md §20, full text there): when a threshold's
 operating point is not stably resolvable by the fixed bars (support, bootstrap
 band-width, leave-one-subject-out swing), it is set to the tightest
 empirically-resolvable point and labelled `tail_floor` — never extrapolated
@@ -97,7 +97,7 @@ fires. Same formula in both cases; no special-casing.
 ## 6. What EIS is not
 
 Not a runtime component — it runs entirely kernel-side, in π's pure call
-path (no I/O, no state, no clocks, no floats — CLAUDE.md §11). Not a
+path (no I/O, no state, no clocks, no floats — Architecture.md §11). Not a
 confidence computation — sensors never compute confidence (§2); ROC-derived
 quantities live only in this interpretation layer. Not adversarially sound —
 under Position A (`docs/THREAT-MODEL.md` §2) every `raw_measurement` feeding

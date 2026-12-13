@@ -1,4 +1,4 @@
-"""Classification -> predicted intent (CLAUDE.md §2, §17a, Phase 7).
+"""Classification -> predicted intent (Architecture.md §2, §17a, Phase 7).
 Substrate only.
 
 Logistic regression over the tangent-space features (bci_pipeline/

@@ -80,7 +80,7 @@
   },
   "quantization_finding": {
     "min_representable_alpha": 0.0001,
-    "note": "Even the smallest nonzero per-claim alpha representable in the current basis-point wire format (CLAUDE.md 8) yields a session-level halt probability of essentially 1.0 over an 8h/288000-window session -- the wire format's rate granularity is far too coarse for any tight session-availability target, independent of CTPR entirely. This is a separate, orthogonal finding to the CTPR question this pass was asked to validate, not something this pass resolves (it touches CLAUDE.md 8's FROZEN wire schema and would require a separate PI-escalated change, CLAUDE.md 18).",
+    "note": "Even the smallest nonzero per-claim alpha representable in the current basis-point wire format (Architecture.md 8) yields a session-level halt probability of essentially 1.0 over an 8h/288000-window session -- the wire format's rate granularity is far too coarse for any tight session-availability target, independent of CTPR entirely. This is a separate, orthogonal finding to the CTPR question this pass was asked to validate, not something this pass resolves (it touches Architecture.md 8's FROZEN wire schema and would require a separate PI-escalated change, Architecture.md 18).",
     "p_window_safe_at_min_alpha": 0.0004999000099993323,
     "session_p_safe_at_min_alpha": 1.0
   },

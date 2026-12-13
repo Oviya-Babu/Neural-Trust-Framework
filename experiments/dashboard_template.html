@@ -237,7 +237,7 @@ function view(id, title, subtitle) {
 
 /* ================= Overview ================= */
 function renderOverview() {
-  const v = view("overview", "System overview", "NTF Runtime Monitor -- reference demonstration artifact, not a research contribution (CLAUDE.md §16a). Every value below is read from a real measured JSON artifact.");
+  const v = view("overview", "System overview", "NTF Runtime Monitor -- reference demonstration artifact, not a research contribution (Architecture.md §16a). Every value below is read from a real measured JSON artifact.");
   const cov = DATA.attacks.coverage_summary || {};
   const honest = ((DATA.fault_injection.honest_operation || {}).shipped_measured_config || {}).distribution || {};
   const lat = DATA.latency.headline_overhead_fraction || {};
@@ -274,7 +274,7 @@ function kpiCard(label, value, sub) {
 
 /* ================= Evidence & EEG ================= */
 function renderEvidence() {
-  const v = view("evidence", "Live EEG replay & evidence producers", "A real recorded trial, replayed for display -- this project is software-only offline (CLAUDE.md §1); there is no live acquisition to show.");
+  const v = view("evidence", "Live EEG replay & evidence producers", "A real recorded trial, replayed for display -- this project is software-only offline (Architecture.md §1); there is no live acquisition to show.");
   const eeg = DATA.eeg_sample || {};
   if (eeg.channels) {
     const card = el("div", { class: "card" });
@@ -408,7 +408,7 @@ function axisLine(x1, y1, x2, y2) {
 
 /* ================= CTPR & Policy ================= */
 function renderCtpr() {
-  const v = view("ctpr", "CTPR propagation & policy floor-dominance", "π(e) = ⊓_d crit_d(effective_d) -- machine-checked implementation conformance (CLAUDE.md §12), not independent empirical validation.");
+  const v = view("ctpr", "CTPR propagation & policy floor-dominance", "π(e) = ⊓_d crit_d(effective_d) -- machine-checked implementation conformance (Architecture.md §12), not independent empirical validation.");
   const c = DATA.ctpr;
   v.appendChild(el("div", { class: "card" }, [
     el("h3", {}, ["CTPR edges"]),
@@ -610,7 +610,7 @@ function renderLatency() {
     v.appendChild(el("div", { class: "card", style: "margin-top:14px" }, [
       el("h3", {}, ["Deadline-invariant demonstration"]),
       el("pre", { class: "mono", style: "font-size:11.5px;color:var(--text-2);white-space:pre-wrap" }, [JSON.stringify(hung, null, 2)]),
-      el("p", { class: "note" }, ["A hung/slow producer is never waited for -- absent, not delaying, the verdict (CLAUDE.md §7)."]),
+      el("p", { class: "note" }, ["A hung/slow producer is never waited for -- absent, not delaying, the verdict (Architecture.md §7)."]),
     ]));
   }
 }
@@ -619,9 +619,9 @@ function renderLatency() {
 function renderAudit() {
   const v = view("audit", "Audit & provenance", "Every verdict is replayable from the immutable log; every config is fail-closed validated before it can be hashed into a verdict.");
   v.appendChild(el("div", { class: "card" }, [
-    el("h3", {}, ["CLAUDE.md integrity"]),
-    el("p", {}, ["sha256: ", el("code", { class: "hash" }, [DATA.claude_md.sha256])]),
-    el("p", { class: "muted" }, [DATA.claude_md.frozen_hash_recorded_at_sba_freeze]),
+    el("h3", {}, ["Architecture.md integrity"]),
+    el("p", {}, ["sha256: ", el("code", { class: "hash" }, [DATA.Architecture_md.sha256])]),
+    el("p", { class: "muted" }, [DATA.Architecture_md.frozen_hash_recorded_at_sba_freeze]),
   ]));
 
   const mtable = el("table");
@@ -643,16 +643,16 @@ function renderAudit() {
 }
 
 /* ================= Export ================= */
-/* This page can run two ways: published to the claude.ai artifact viewer
+/* This page can run two ways: published to the Architecture.ai artifact viewer
    (a sandboxed frame -- a raw Blob + <a download> click is silently
-   swallowed there; files must go through window.claude.downloads, which
+   swallowed there; files must go through window.Architecture.downloads, which
    also only accepts a fixed extension allowlist, no .csv/.svg/.pdf), or
    opened directly as the plain file this repo's generate_dashboard.py
    writes to artifacts/ntf_runtime_monitor.html (an ordinary browser tab,
    where the Blob approach works fine and isn't extension-restricted).
    Every export below detects which one it's in and adapts. */
-function hasClaudeDownloads() {
-  return !!(window.claude && window.claude.downloads);
+function hasArchitectureDownloads() {
+  return !!(window.Architecture && window.Architecture.downloads);
 }
 const DOWNLOAD_ERROR_MESSAGES = {
   rejected_extension: "That file type isn't accepted for download here.",
@@ -667,9 +667,9 @@ const DOWNLOAD_ERROR_MESSAGES = {
   transform_error: "Could not prepare that file for download.",
 };
 async function saveFile(filename, content, mime) {
-  if (hasClaudeDownloads()) {
+  if (hasArchitectureDownloads()) {
     try {
-      await window.claude.downloads.save({ filename, data: content });
+      await window.Architecture.downloads.save({ filename, data: content });
       toast(`Saved ${filename}`);
     } catch (err) {
       toast(DOWNLOAD_ERROR_MESSAGES[err && err.code] || "Download failed.");
@@ -738,19 +738,19 @@ function svgToPngBlob(svgText, w, h) {
 }
 function renderExport() {
   const v = view("export", "Export", "Every export is generated client-side from the same embedded data the page renders -- nothing is re-fetched or re-derived.");
-  const claudeDl = hasClaudeDownloads();
+  const ArchitectureDl = hasArchitectureDownloads();
   const grid = el("div", { class: "grid cols-2" });
-  grid.appendChild(exportBtn("PDF", claudeDl
+  grid.appendChild(exportBtn("PDF", ArchitectureDl
     ? "Publication-quality report -- saved as Markdown here (this view's frame isn't granted browser-print permission, and .pdf isn't on its download allowlist); every section this dashboard shows, as text/tables"
     : "Publication-quality report -- dashboard summary, all sections, figures, timestamps, manifest hashes", exportPdf));
   grid.appendChild(exportBtn("JSON", "Complete experiment data + manifests, for reproducibility", () => saveFile("ntf_runtime_monitor_data.json", JSON.stringify(DATA, null, 2), "application/json")));
-  grid.appendChild(exportBtn("CSV", "Evidence-coverage matrix + latency per-stage tables" + (claudeDl ? " -- saved as .txt here (comma-separated; rename to .csv to open in a spreadsheet app)" : ""), exportCsvBundle));
-  grid.appendChild(exportBtn("Charts", "All rendered figures on this page, as individual " + (claudeDl ? "PNG files (this view's download allowlist has no .svg)" : "SVG files"), exportAllCharts));
+  grid.appendChild(exportBtn("CSV", "Evidence-coverage matrix + latency per-stage tables" + (ArchitectureDl ? " -- saved as .txt here (comma-separated; rename to .csv to open in a spreadsheet app)" : ""), exportCsvBundle));
+  grid.appendChild(exportBtn("Charts", "All rendered figures on this page, as individual " + (ArchitectureDl ? "PNG files (this view's download allowlist has no .svg)" : "SVG files"), exportAllCharts));
   v.appendChild(grid);
-  v.appendChild(el("p", { class: "muted", style: "margin-top:10px" }, [claudeDl
+  v.appendChild(el("p", { class: "muted", style: "margin-top:10px" }, [ArchitectureDl
     ? "PDF export needs both browser-print permission and a .pdf-capable save target, neither of which this view's frame grants -- the Markdown report carries the same content instead."
     : "PDF uses the browser's print dialog with a print stylesheet (no external library, no CSP exception needed) -- choose \"Save as PDF\" as the destination."]));
-  if (claudeDl) v.appendChild(el("p", { class: "muted" }, ["Downloads in this view go through the viewer's own save prompt -- accept it to save the file."]));
+  if (ArchitectureDl) v.appendChild(el("p", { class: "muted" }, ["Downloads in this view go through the viewer's own save prompt -- accept it to save the file."]));
 }
 function exportBtn(label, desc, fn) {
   const b = el("button", { class: "export-btn" }, [el("span", { class: "ico" }, [label[0]]), el("div", {}, [el("div", {}, [label]), el("div", { class: "muted" }, [desc])])]);
@@ -758,7 +758,7 @@ function exportBtn(label, desc, fn) {
   return b;
 }
 function exportPdf() {
-  if (hasClaudeDownloads()) {
+  if (hasArchitectureDownloads()) {
     // window.print() needs the "allow-modals" sandbox permission, which
     // this view's frame doesn't grant, and a real .pdf file isn't
     // reachable through the downloads capability either (its allowlist
@@ -867,8 +867,8 @@ function buildReportMarkdown() {
     Object.values(d.manifests || {}).map(m => [m.experiment || "", (m.timestamp_utc || "").slice(0, 19), m.calibration_status || "", m.post_hoc_report_annotation ? "yes -- disclosed" : "--"])));
 
   parts.push(`\n## Provenance`);
-  parts.push(`CLAUDE.md sha256: ${d.claude_md.sha256}`);
-  parts.push(d.claude_md.frozen_hash_recorded_at_sba_freeze);
+  parts.push(`Architecture.md sha256: ${d.Architecture_md.sha256}`);
+  parts.push(d.Architecture_md.frozen_hash_recorded_at_sba_freeze);
 
   parts.push(`\n## Limitations`);
   (d.limitations || []).forEach(l => parts.push(`- ${l}`));
@@ -880,7 +880,7 @@ function toCsv(rows, headers) {
   return [headers.join(","), ...rows.map(r => headers.map(h => esc(r[h])).join(","))].join("\n");
 }
 function exportCsvBundle() {
-  const ext = hasClaudeDownloads() ? "txt" : "csv";
+  const ext = hasArchitectureDownloads() ? "txt" : "csv";
   saveFile(`evidence_coverage_matrix.${ext}`, toCsv(DATA.attacks.coverage_matrix || [], ["attack", "detected", "detection_mechanism", "prevented", "consequence_bounded", "residual"]), "text/csv");
   const latRows = Object.entries(DATA.latency.architecture_per_stage || {}).map(([stage, v]) => ({ stage, p50_ms: v.p50_ms, p99_ms: v.p99_ms }));
   saveFile(`latency_per_stage.${ext}`, toCsv(latRows, ["stage", "p50_ms", "p99_ms"]), "text/csv");
@@ -888,7 +888,7 @@ function exportCsvBundle() {
 async function exportAllCharts() {
   const svgs = Array.from(document.querySelectorAll("svg.chart"));
   if (!svgs.length) { toast("No charts rendered yet -- visit a section with a chart first."); return; }
-  if (hasClaudeDownloads()) {
+  if (hasArchitectureDownloads()) {
     // .png is on this view's download allowlist (.svg isn't) -- save each
     // chart as its own real .png file. saveFile awaits the viewer's save
     // prompt before returning, so these go out one at a time rather than

@@ -1,4 +1,4 @@
-"""Unit tests for evidence_plane/replay.py (CLAUDE.md §8, §12, §13)."""
+"""Unit tests for evidence_plane/replay.py (Architecture.md §8, §12, §13)."""
 
 import json
 import pathlib

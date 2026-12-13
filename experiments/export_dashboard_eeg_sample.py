@@ -1,7 +1,7 @@
 """Exports ONE real trial's raw+filtered EEG trace and real classifier
 posterior for the NTF Runtime Monitor dashboard's "live EEG" panel
 (Phase E). This is a REPLAY of a real recorded trial, not live acquisition
--- this project is software-only, offline, no live BCI hardware (CLAUDE.md
+-- this project is software-only, offline, no live BCI hardware (Architecture.md
 §1) -- and the dashboard labels it as such rather than implying otherwise.
 
 Real subject-1 pipeline (hash-pinned load, real Phase-7 preprocessing/
@@ -61,7 +61,7 @@ def main():
         "raw": {c: raw[i, ::step].round(3).tolist() for c, i in zip(chosen, ch_idx)},
         "filtered": {c: filtered[i, ::step].round(3).tolist() for c, i in zip(chosen, ch_idx)},
         "note": "REAL recorded trial, replayed for display -- this project is software-only offline "
-                "(CLAUDE.md §1), there is no live acquisition to show.",
+                "(Architecture.md §1), there is no live acquisition to show.",
     }
     out_path = ARTIFACTS_DIR / "dashboard_eeg_sample.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n")

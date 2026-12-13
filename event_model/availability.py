@@ -1,5 +1,5 @@
 """Per-window vs. episode-based availability equations (event-model
-investigation, prerequisite to Phase 9; CLAUDE.md not modified by this
+investigation, prerequisite to Phase 9; Architecture.md not modified by this
 work). Both formulations, side by side, per the task; assumptions stated
 explicitly in each function's docstring, not buried in prose elsewhere.
 """
@@ -69,7 +69,7 @@ def alpha_to_basis_points(alpha: float) -> float:
 
 
 def representable_at_current_granularity(alpha: float) -> bool:
-    """CLAUDE.md 8: rates are fixed-point basis points (0..10000) -- the
+    """Architecture.md 8: rates are fixed-point basis points (0..10000) -- the
     smallest nonzero representable rate is 1/10000."""
     return alpha * BP_SCALE >= 1.0
 

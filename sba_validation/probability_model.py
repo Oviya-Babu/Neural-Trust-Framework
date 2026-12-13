@@ -9,13 +9,13 @@ so that the "exact enumeration" below is a genuine exercise of the real
 implementation, not a hand re-derivation that could silently diverge from
 it. It lives outside trust_kernel/ deliberately: this module does floating
 -point probability arithmetic for offline session/claim budget planning,
-which must never appear in pi's call path (CLAUDE.md 11: "no floats" in
+which must never appear in pi's call path (Architecture.md 11: "no floats" in
 pi's call path) -- this is a planning-time tool, never imported by
 trust_kernel/, evidence_plane/, or enforcement/.
 
 Background (see the Phase 8.5 report for the full derivation): under
 honest operation, claim d's raw trust level at a window is a random
-variable with P(LOW) = alpha_d (by construction of theta1, CLAUDE.md 4:
+variable with P(LOW) = alpha_d (by construction of theta1, Architecture.md 4:
 "theta1 = max{t : FPR(t) <= alpha}") and P(level < HIGH) = alpha2_d (the
 FPR realised at theta2, generally >= alpha_d). CTPR (trust_kernel/ctpr.py)
 propagates via effective_child = meet(child, g(parent)), currently g =
@@ -53,7 +53,7 @@ def generic_apply_ctpr(raw_dims: dict, edges) -> dict:
     Needed here only to explore hypothetical/boundary-condition DAGs
     (Phase 8.5's cross-severity counterexample) that are not the deployed
     architecture and never will be without a separate PI-approved change
-    (CLAUDE.md 18)."""
+    (Architecture.md 18)."""
     effective = dict(raw_dims)
     for parent, child in edges:
         effective[child] = meet(effective[child], ctpr_g(effective[parent]))
@@ -70,7 +70,7 @@ def generic_policy(effective_dims: dict, strict, lenient) -> Verdict:
 
 def level_distribution(alpha: float, alpha2: float) -> dict:
     """Honest-operation probability mass over {LOW, MED, HIGH} for one
-    claim. alpha = P(raw score < theta1) (LOW boundary, CLAUDE.md 4's
+    claim. alpha = P(raw score < theta1) (LOW boundary, Architecture.md 4's
     FPR(theta1) <= alpha construction); alpha2 = P(raw score < theta2)
     (the FPR realised at the HIGH boundary; alpha2 >= alpha). band_cap is
     assumed HIGH throughout (a detector that actually attains TPR >=

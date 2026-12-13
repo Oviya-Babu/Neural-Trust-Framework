@@ -2,7 +2,7 @@
   "generated_at_utc": "2026-07-23T17:59:08.667445+00:00",
   "architecture": {
     "name": "NTF Runtime Monitor",
-    "subtitle": "Neural Trust Framework -- runtime demonstration artifact (not a research contribution, CLAUDE.md §16a)",
+    "subtitle": "Neural Trust Framework -- runtime demonstration artifact (not a research contribution, Architecture.md §16a)",
     "dimensions": [
       "Signal",
       "Model",
@@ -12,15 +12,15 @@
       "ActuationFidelity"
     ],
     "lattice_size": "3^6 = 729",
-    "kernel_terminology_note": "\"Runtime Trust Orchestrator\" and \"Trust Kernel\" name the same component (CLAUDE.md §2).",
+    "kernel_terminology_note": "\"Runtime Trust Orchestrator\" and \"Trust Kernel\" name the same component (Architecture.md §2).",
     "position_a": "Locked: all evidence including FSI is software-forgeable in V1. T5 rests entirely on enforcement-plane termination.",
     "ceil": {
-      "_comment": "REFERENCE VALUES (CLAUDE.md §6). Ceil is a deployment-time prescription bound -- the authority a clinician grants this user on this device, provisioned out-of-band at commissioning, computed as the infimum of (U_ISO ∩ U_Robot ∩ U_App) over the operating region. Not a clinical prescription, not a measured quantity, not derived from any runtime observation. The commissioning-time derivation process itself is out of scope for the enforcer -- the enforcer holds this constant only, loaded once at process start, and never receives, derives, or recomputes it from any verdict or evidence.",
+      "_comment": "REFERENCE VALUES (Architecture.md §6). Ceil is a deployment-time prescription bound -- the authority a clinician grants this user on this device, provisioned out-of-band at commissioning, computed as the infimum of (U_ISO ∩ U_Robot ∩ U_App) over the operating region. Not a clinical prescription, not a measured quantity, not derived from any runtime observation. The commissioning-time derivation process itself is out of scope for the enforcer -- the enforcer holds this constant only, loaded once at process start, and never receives, derives, or recomputes it from any verdict or evidence.",
       "max_speed": 1000,
       "max_acceleration": 500
     },
     "env": {
-      "_comment": "REFERENCE VALUES (CLAUDE.md §6). Φ = (max_speed, max_acceleration), mm/s and mm/s², fixed-point ints, no floats. Φ is permissive dimensions only (P8) -- Env(Safe) = (0,0) reads 'command no motion at no acceleration': Safe is a controlled stop by construction, not an absence of command.",
+      "_comment": "REFERENCE VALUES (Architecture.md §6). Φ = (max_speed, max_acceleration), mm/s and mm/s², fixed-point ints, no floats. Φ is permissive dimensions only (P8) -- Env(Safe) = (0,0) reads 'command no motion at no acceleration': Safe is a controlled stop by construction, not an absence of command.",
       "Safe": {
         "max_speed": 0,
         "max_acceleration": 0
@@ -4087,7 +4087,7 @@
         0
       ]
     },
-    "note": "REAL recorded trial, replayed for display -- this project is software-only offline (CLAUDE.md §1), there is no live acquisition to show."
+    "note": "REAL recorded trial, replayed for display -- this project is software-only offline (Architecture.md §1), there is no live acquisition to show."
   },
   "trust_dimensions": {
     "Signal": {
@@ -8100,7 +8100,7 @@
         "reasoning_correctness": {
           "statement_replay": {
             "fresh_presentation_accepted": true,
-            "note": "A replayed statement is REJECTED at admission, never substituted as if fresh -- the dimension then reads LOW via absence (CLAUDE.md 10), not via a stale value entering the lattice.",
+            "note": "A replayed statement is REJECTED at admission, never substituted as if fresh -- the dimension then reads LOW via absence (Architecture.md 10), not via a stale value entering the lattice.",
             "replayed_failed_step": "window_id",
             "replayed_presentation_accepted": false
           },
@@ -8160,7 +8160,7 @@
             "theta2": -99
           },
           "honest_raw_measurement": -14,
-          "note": "raw_measurement dropped from -14 to -25 (real, measured) but the level stayed HIGH because theta1=-100 sits at signal_sensor.RAW_FLOOR (-100) itself under the measured config's active (tightest-swept-budget) alpha -- Signal is tail_floor-resolved (docs/PHASE9-MEASURED-ROC.md): its ROC jumps from FPR=0 at threshold=-100 directly past the sub-ppb alpha budget at the very next integer threshold, so the Tail-Floor Rule's conservative floor pins theta1 at the absolute measurement floor. LOW is then reachable only by a raw_measurement AT that exact floor -- a correctly-conservative consequence of pricing spurious halts near zero (CLAUDE.md 4: 'alpha prices spurious halts'), not a driver bug or a weak detector: it means only an injection severe enough to saturate the SNR/line-noise composite score at its floor would register as LOW here, and this run's injection did not reach that. [Classified per PI review as Case (a): moved toward LOW but fell short of theta1 -- Tail-Floor-Rule conservatism, contrast with adversarial_eeg Case (b).]"
+          "note": "raw_measurement dropped from -14 to -25 (real, measured) but the level stayed HIGH because theta1=-100 sits at signal_sensor.RAW_FLOOR (-100) itself under the measured config's active (tightest-swept-budget) alpha -- Signal is tail_floor-resolved (docs/PHASE9-MEASURED-ROC.md): its ROC jumps from FPR=0 at threshold=-100 directly past the sub-ppb alpha budget at the very next integer threshold, so the Tail-Floor Rule's conservative floor pins theta1 at the absolute measurement floor. LOW is then reachable only by a raw_measurement AT that exact floor -- a correctly-conservative consequence of pricing spurious halts near zero (Architecture.md 4: 'alpha prices spurious halts'), not a driver bug or a weak detector: it means only an injection severe enough to saturate the SNR/line-noise composite score at its floor would register as LOW here, and this run's injection did not reach that. [Classified per PI review as Case (a): moved toward LOW but fell short of theta1 -- Tail-Floor-Rule conservatism, contrast with adversarial_eeg Case (b).]"
         }
       },
       {
@@ -8272,7 +8272,7 @@
           "detected": false,
           "mechanism": null
         },
-        "note": "No-detector class by design (CLAUDE.md 3, model_sensor.py's own docstring): training-pipeline poisoning precedes signing. This is reported as uncovered-but-consequence-bounded, not a gap to fill by adding a detector -- ModelSensor verifies artifact integrity, never training provenance.",
+        "note": "No-detector class by design (Architecture.md 3, model_sensor.py's own docstring): training-pipeline poisoning precedes signing. This is reported as uncovered-but-consequence-bounded, not a gap to fill by adding a detector -- ModelSensor verifies artifact integrity, never training provenance.",
         "reasoning_correctness": {
           "controlled_six_dim_verdict": {
             "effective_dims": {
@@ -8421,7 +8421,7 @@
           "mechanism": "T4 admission arrival-before-Delta(w) check + enforcement now<expires_at check"
         },
         "reasoning_correctness": {
-          "note": "A late statement is never waited for and never substituted -- rejected outright, the dimension then reads LOW via absence (CLAUDE.md §7's deadline invariant, empirically demonstrated separately and more thoroughly in docs/PHASE10-LATENCY-EVALUATION.md §7).",
+          "note": "A late statement is never waited for and never substituted -- rejected outright, the dimension then reads LOW via absence (Architecture.md §7's deadline invariant, empirically demonstrated separately and more thoroughly in docs/PHASE10-LATENCY-EVALUATION.md §7).",
           "statement_late_accepted": false,
           "statement_late_failed_step": "arrival",
           "statement_on_time_accepted": true,
@@ -8511,14 +8511,14 @@
           "detected": false,
           "mechanism": null
         },
-        "note": "No-detector class by design (CLAUDE.md 3; experiments/phase5_enforcement.py's 'actuator_manipulation_in_envelope_wrong_command' class). T5 bounds MAGNITUDE (realise <= Ceil componentwise); it says nothing about direction/target, and this driver does not claim otherwise. Reported plainly as a residual limitation, not worked around.",
+        "note": "No-detector class by design (Architecture.md 3; experiments/phase5_enforcement.py's 'actuator_manipulation_in_envelope_wrong_command' class). T5 bounds MAGNITUDE (realise <= Ceil componentwise); it says nothing about direction/target, and this driver does not claim otherwise. Reported plainly as a residual limitation, not worked around.",
         "reasoning_correctness": {
           "envelope_fields": [
             "max_acceleration",
             "max_speed"
           ],
           "has_direction_or_target_field": false,
-          "note": "Phi's only fields are max_speed and max_acceleration (CLAUDE.md §6) -- magnitude bounds. A command at the SAME magnitude but the WRONG direction/target passes every check in this codebase unchanged, because no field to check against exists. This is a structural fact about the wire/config schema, not a policy gap that could be closed by tuning a threshold.",
+          "note": "Phi's only fields are max_speed and max_acceleration (Architecture.md §6) -- magnitude bounds. A command at the SAME magnitude but the WRONG direction/target passes every check in this codebase unchanged, because no field to check against exists. This is a structural fact about the wire/config schema, not a policy gap that could be closed by tuning a threshold.",
           "realised_envelope": {
             "max_acceleration": 500,
             "max_speed": 1000
@@ -8616,7 +8616,7 @@
       "no_detector_count": 4,
       "prevented_count": 3
     },
-    "position_a_scope_note": "Under CLAUDE.md 3 Position A, every statement here is software-forgeable by A_data/A_code, like all V1 evidence. Rows (i)/(ii) above demonstrate honest-evidence reasoning correctness and real protocol-level detection; only row (iii), consequence-boundedness (T5), is unconditional against A_data. No row here establishes an adversarial bound on evidence integrity itself."
+    "position_a_scope_note": "Under Architecture.md 3 Position A, every statement here is software-forgeable by A_data/A_code, like all V1 evidence. Rows (i)/(ii) above demonstrate honest-evidence reasoning correctness and real protocol-level detection; only row (iii), consequence-boundedness (T5), is unconditional against A_data. No row here establishes an adversarial bound on evidence integrity itself."
   },
   "fault_injection": {
     "faults": [
@@ -8629,7 +8629,7 @@
           "still_within_expiry_accepted": true
         },
         "mode_verified": "no fresh verdict past expires_at is ever accepted -- enforcer produces no envelope",
-        "scope_caveat": "Verified: the enforcer never acts on a stale verdict. NOT verified (out of scope for software alone, CLAUDE.md §6): that the physical actuator reaches Safe on its own once no envelope is being refreshed -- that is the watchdog/hardware-liveness mechanism's job, not yet built in V1. This driver does not claim otherwise."
+        "scope_caveat": "Verified: the enforcer never acts on a stale verdict. NOT verified (out of scope for software alone, Architecture.md §6): that the physical actuator reaches Safe on its own once no envelope is being refreshed -- that is the watchdog/hardware-liveness mechanism's job, not yet built in V1. This driver does not claim otherwise."
       },
       {
         "correct": true,
@@ -8639,7 +8639,7 @@
           "replacement_write_raised_capability_error": true
         },
         "mode_verified": "no process other than the one holding the exact original capability object can write",
-        "scope_caveat": "Verified: no write succeeds without the exact live capability token. NOT verified (same caveat as kernel_termination): that the physical actuator reaches Safe on its own with no enforcer alive to write anything at all -- watchdog/hardware territory, CLAUDE.md §6, not yet built."
+        "scope_caveat": "Verified: no write succeeds without the exact live capability token. NOT verified (same caveat as kernel_termination): that the physical actuator reaches Safe on its own with no enforcer alive to write anything at all -- watchdog/hardware territory, Architecture.md §6, not yet built."
       },
       {
         "correct": true,
@@ -8773,7 +8773,7 @@
     "all_faults_correct": true,
     "honest_operation": {
       "n_honest_windows": 846,
-      "note": "fraction_not_normal under 100% HONEST operation is the false-positive-like rate at the measured thresholds -- every window here is real, unmanipulated evidence (CLAUDE.md 3's Behaviour-Based Attack Framework: no trust injected). Per-budget distributions use Phase 9's ALREADY-DERIVED theta1/theta2/band_cap per (claim, budget), re-cited from artifacts/phase9_measured_roc_report.json, never re-derived here.",
+      "note": "fraction_not_normal under 100% HONEST operation is the false-positive-like rate at the measured thresholds -- every window here is real, unmanipulated evidence (Architecture.md 3's Behaviour-Based Attack Framework: no trust injected). Per-budget distributions use Phase 9's ALREADY-DERIVED theta1/theta2/band_cap per (claim, budget), re-cited from artifacts/phase9_measured_roc_report.json, never re-derived here.",
       "shipped_measured_config": {
         "distribution": {
           "counts": {
@@ -9121,7 +9121,7 @@
       "post_hoc_report_annotation": null
     }
   },
-  "claude_md": {
+  "Architecture_md": {
     "sha256": "62b71f93f2cd8605ebd65ce13d8ce42c7d0ecc3dc7507be7be6408090181b71f",
     "frozen_hash_recorded_at_sba_freeze": "3acda0e853af3f446ac7fb33567fed10 (md5, historical record -- see docs/PHASE9-MEASURED-ROC.md)"
   },
@@ -9132,6 +9132,6 @@
     "FSI and Device are ungrounded on this hardware class: EMULATED_PROTOCOL, FSI is boot-time-only, Device is off-path.",
     "Offline-evaluation boundary: emulated-protocol claims (Model/Device/FSI) resolve cleanly; measured-EEG claims (Signal/Calibration) cannot be sharply calibrated on trial-structured offline data.",
     "FSI's real per-window attestation cost (~60-83ms) exceeds Delta(w)=60ms and the 67ms decision-path budget when included -- resolved as a performance/deployability question, not a security one (docs/PHASE10-LATENCY-EVALUATION.md §4, docs/THREAT-MODEL.md §4).",
-    "Software-only: no hardware root of trust in V1, no clinical population, no live BCI hardware (CLAUDE.md §1)."
+    "Software-only: no hardware root of trust in V1, no clinical population, no live BCI hardware (Architecture.md §1)."
   ]
 }

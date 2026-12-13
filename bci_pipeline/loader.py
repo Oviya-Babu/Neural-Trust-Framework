@@ -1,4 +1,4 @@
-"""BCIC IV 2a loader (CLAUDE.md §17a, Phase 7). Substrate only -- this
+"""BCIC IV 2a loader (Architecture.md §17a, Phase 7). Substrate only -- this
 module emits no evidence, calls no trust_kernel/enforcement/evidence_plane/
 observer code, and performs no security instrumentation. It exists to
 answer exactly one question safely: "is this the file we think it is?"
@@ -10,7 +10,7 @@ Dataset 2a), using its standard download/parse machinery -- but MOABB's own
 download path (moabb.datasets.download.data_dl, backed by pooch) does not
 let a caller supply an externally-pinned expected hash for a *first*
 download; it only re-hashes a file that already exists locally, as a
-resume/skip check. So the reproducibility pin required by CLAUDE.md §17a
+resume/skip check. So the reproducibility pin required by Architecture.md §17a
 ("pin the MOABB dataset version, the resolved download mirror URL, and a
 per-file SHA-256 of every downloaded file... a hash mismatch at load time
 must fail closed, not warn") is layered on top here, independently of

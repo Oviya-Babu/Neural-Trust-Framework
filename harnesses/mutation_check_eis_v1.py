@@ -1,5 +1,5 @@
 """Mutation testing harness for the eis.v1 (ppb) representation-widening
-addition to trust_kernel/bands.py (prerequisite to Phase 9, CLAUDE.md 12:
+addition to trust_kernel/bands.py (prerequisite to Phase 9, Architecture.md 12:
 100% kill rate). Same technique as harnesses/mutation_check.py (isolated
 full-directory-copy-per-mutant) but scoped to the NEW branches this change
 introduced: detect_rate_format()'s fail-closed ambiguity/version checks,

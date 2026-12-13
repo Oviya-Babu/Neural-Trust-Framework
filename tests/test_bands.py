@@ -1,4 +1,4 @@
-"""Unit tests for trust_kernel/bands.py (CLAUDE.md §4)."""
+"""Unit tests for trust_kernel/bands.py (Architecture.md §4)."""
 
 import hashlib
 import json
@@ -299,7 +299,7 @@ def _minimal_v1_config(resolution_status_override=None):
 
 
 class ResolutionStatusValidationTests(unittest.TestCase):
-    """CLAUDE.md §20's Tail-Floor Rule stable-label convention: a
+    """Architecture.md §20's Tail-Floor Rule stable-label convention: a
     per-swept-budget resolution_status is required on every claim for any
     non-bp (eis.v1+) config, fail-closed like every other field, and
     therefore present in the bytes roc_config_hash() hashes (see
@@ -387,7 +387,7 @@ class RocConfigHashCoversResolutionStatusTests(unittest.TestCase):
         """Same demonstration, but through roc_config_hash() itself against
         real files on disk, exactly as replay.py's config-mismatch check
         would encounter it (evidence_plane/replay.py checks roc_config_hash
-        BEFORE any replay recomputation -- CLAUDE.md §8's 'without them,
+        BEFORE any replay recomputation -- Architecture.md §8's 'without them,
         editing a threshold, a scale, or rotating a key silently
         reinterprets all history')."""
         raw = json.loads((CONFIG_DIR / "eis.v1.json").read_text())

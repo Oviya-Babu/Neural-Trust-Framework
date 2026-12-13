@@ -8,9 +8,9 @@ duplicated in substance.
 
 ## 1. The version-control freeze is not an external pre-registration
 
-CLAUDE.md's freeze (git history, hash records like the SBA-freeze commit) is
+Architecture.md's freeze (git history, hash records like the SBA-freeze commit) is
 a discipline this project holds itself to, not an independently-verifiable
-commitment. A git timestamp is rewritable and reviewers know it (CLAUDE.md
+commitment. A git timestamp is rewritable and reviewers know it (Architecture.md
 §13). The actual pre-registration vehicle is `docs/OSF-PREREGISTRATION.md` —
 **drafted, not submitted.** Until it is submitted to an external registry,
 every "frozen before this ran" claim in this repository is self-attested,

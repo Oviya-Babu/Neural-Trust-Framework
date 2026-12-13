@@ -1,4 +1,4 @@
-"""Unit tests for trust_kernel/sign.py (CLAUDE.md §9).
+"""Unit tests for trust_kernel/sign.py (Architecture.md §9).
 
 Serves T4: each test isolates one clause of the §9 rule set so that a
 mutant violating that clause is caught close to the source, independent of

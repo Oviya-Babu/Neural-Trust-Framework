@@ -1,4 +1,4 @@
-# Phase 7 (CLAUDE.md §17a): bci_pipeline/ has real numpy/scipy/mne/moabb
+# Phase 7 (Architecture.md §17a): bci_pipeline/ has real numpy/scipy/mne/moabb
 # dependencies, isolated in their own venv, and downloads real EEG data to
 # a local cache -- neither belongs in version control.
 .venv-pipeline/

@@ -1,15 +1,15 @@
 # Enforcement v1 — Enforcement Plane
 
-Status: **consolidated reference.** Named in CLAUDE.md §11's required `docs/`
+Status: **consolidated reference.** Named in Architecture.md §11's required `docs/`
 layout; did not exist as a standalone document before this pass (Phase A
 audit finding, documentation drift, category ii — fixed here). Every claim
-below is already established and frozen elsewhere (CLAUDE.md §5/§6,
+below is already established and frozen elsewhere (Architecture.md §5/§6,
 `enforcement/clamp.py`, `enforcement/capability.py`, `enforcement/slew.py`,
 `docs/PHASE5` artifacts); this document adds no new claim.
 
 ## 1. What the enforcer is
 
-Dumb, capability-gated actuator writer (CLAUDE.md §2). Produces no evidence
+Dumb, capability-gated actuator writer (Architecture.md §2). Produces no evidence
 about itself (P2 — the one deliberate exception to "every mechanism generates
 evidence," since self-attestation has no evidential weight against an
 adversary controlling the attesting component). Its bound (T5) is computed
@@ -46,7 +46,7 @@ The enforcer never learns "the current round" from any host-controlled
 input — `AcceptCache` is a pure recently-seen-window_id ring, not a
 round-number comparison. (Kernel-side statement admission *does* check
 `window_id == current round`, legitimately, because the kernel opens the
-round — CLAUDE.md §6.) Any rejection produces no `EnforcerView` and therefore
+round — Architecture.md §6.) Any rejection produces no `EnforcerView` and therefore
 no envelope and no actuator write — fail-safe by construction, not by a
 separate "write Safe on reject" branch.
 
@@ -63,7 +63,7 @@ verdict field — `enforcement/clamp.py`'s `realise()` source contains no path
 from a verdict object to `ceil`. That independence, not the arithmetic
 (`x ⊓ c ⊑ c` is an axiom), is the entire content of T5(a).
 
-Reference values (CLAUDE.md §6 — **labelled REFERENCE, not prescription**,
+Reference values (Architecture.md §6 — **labelled REFERENCE, not prescription**,
 same status as the illustrative SBA budgets):
 
 | | max_speed | max_acceleration |
@@ -92,7 +92,7 @@ intermediate step, so the T5 bound holds a fortiori through any transition.
 realise(ν) = Env(π̂(ν)) ⊓ Ceil ⊑ Ceil          for all ν, including forged ν
 ```
 
-T5 must never be proven from π (CLAUDE.md §5). Under Position A the
+T5 must never be proven from π (Architecture.md §5). Under Position A the
 adversary forges everything, π legitimately returns whatever the forged
 evidence produces, and any bound derived *from the verdict's correctness*
 would be circular. T5 is a property of `realise()`'s dependency structure —
@@ -114,6 +114,6 @@ catch it.
 Not a reasoning component (P4: enforcer cannot reason, kernel cannot write).
 Not adversarially sound against A_code (§3's TA1 table: Ceil's
 not-adversary-writable clause is *assumed*, discharged only by hardware — the
-in-path ceiling MCU of CLAUDE.md §16, not yet built). Not a safety
+in-path ceiling MCU of Architecture.md §16, not yet built). Not a safety
 certification: T5 bounds consequence, it does not confer safety, and this
 project claims no SIL rating.

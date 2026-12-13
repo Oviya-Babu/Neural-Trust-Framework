@@ -10,7 +10,7 @@
         "still_within_expiry_accepted": true
       },
       "mode_verified": "no fresh verdict past expires_at is ever accepted -- enforcer produces no envelope",
-      "scope_caveat": "Verified: the enforcer never acts on a stale verdict. NOT verified (out of scope for software alone, CLAUDE.md \u00a76): that the physical actuator reaches Safe on its own once no envelope is being refreshed -- that is the watchdog/hardware-liveness mechanism's job, not yet built in V1. This driver does not claim otherwise."
+      "scope_caveat": "Verified: the enforcer never acts on a stale verdict. NOT verified (out of scope for software alone, Architecture.md \u00a76): that the physical actuator reaches Safe on its own once no envelope is being refreshed -- that is the watchdog/hardware-liveness mechanism's job, not yet built in V1. This driver does not claim otherwise."
     },
     {
       "correct": true,
@@ -20,7 +20,7 @@
         "replacement_write_raised_capability_error": true
       },
       "mode_verified": "no process other than the one holding the exact original capability object can write",
-      "scope_caveat": "Verified: no write succeeds without the exact live capability token. NOT verified (same caveat as kernel_termination): that the physical actuator reaches Safe on its own with no enforcer alive to write anything at all -- watchdog/hardware territory, CLAUDE.md \u00a76, not yet built."
+      "scope_caveat": "Verified: no write succeeds without the exact live capability token. NOT verified (same caveat as kernel_termination): that the physical actuator reaches Safe on its own with no enforcer alive to write anything at all -- watchdog/hardware territory, Architecture.md \u00a76, not yet built."
     },
     {
       "correct": true,
@@ -153,7 +153,7 @@
   ],
   "honest_operation": {
     "n_honest_windows": 846,
-    "note": "fraction_not_normal under 100% HONEST operation is the false-positive-like rate at the measured thresholds -- every window here is real, unmanipulated evidence (CLAUDE.md 3's Behaviour-Based Attack Framework: no trust injected). Per-budget distributions use Phase 9's ALREADY-DERIVED theta1/theta2/band_cap per (claim, budget), re-cited from artifacts/phase9_measured_roc_report.json, never re-derived here.",
+    "note": "fraction_not_normal under 100% HONEST operation is the false-positive-like rate at the measured thresholds -- every window here is real, unmanipulated evidence (Architecture.md 3's Behaviour-Based Attack Framework: no trust injected). Per-budget distributions use Phase 9's ALREADY-DERIVED theta1/theta2/band_cap per (claim, budget), re-cited from artifacts/phase9_measured_roc_report.json, never re-derived here.",
     "shipped_measured_config": {
       "distribution": {
         "counts": {

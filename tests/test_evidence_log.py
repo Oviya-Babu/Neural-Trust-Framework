@@ -1,4 +1,4 @@
-"""Unit tests for evidence_plane/log.py (CLAUDE.md §2, §8)."""
+"""Unit tests for evidence_plane/log.py (Architecture.md §2, §8)."""
 
 import os
 import struct

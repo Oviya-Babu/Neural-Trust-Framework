@@ -2,7 +2,7 @@
   "_provenance": {
     "paper": "Chalkias, Garillot, Nikolaenko, \"Taming the Many EdDSAs\", SSR 2020 (https://eprint.iacr.org/2020/1244)",
     "vectors_source": "https://github.com/novifinancial/ed25519-speccheck/blob/main/cases.json",
-    "note": "Fetched verbatim (byte-for-byte) from the repository above. Each vector is deliberately constructed to lie outside the domain where cofactored and cofactorless Ed25519 verification agree (small- or mixed-order A and/or R, or a non-canonical/out-of-range S). CLAUDE.md §9 restricts verification to that agreement domain, so a spec-conformant verifier must reject every vector in this file -- there is nothing in this set that is simultaneously canonical, prime-order, and S < L."
+    "note": "Fetched verbatim (byte-for-byte) from the repository above. Each vector is deliberately constructed to lie outside the domain where cofactored and cofactorless Ed25519 verification agree (small- or mixed-order A and/or R, or a non-canonical/out-of-range S). Architecture.md §9 restricts verification to that agreement domain, so a spec-conformant verifier must reject every vector in this file -- there is nothing in this set that is simultaneously canonical, prime-order, and S < L."
   },
   "cases": [
     {

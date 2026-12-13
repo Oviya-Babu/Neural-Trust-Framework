@@ -1,4 +1,4 @@
-"""Unit tests for observer/observer.py (CLAUDE.md §2, §10, P2)."""
+"""Unit tests for observer/observer.py (Architecture.md §2, §10, P2)."""
 
 import unittest
 

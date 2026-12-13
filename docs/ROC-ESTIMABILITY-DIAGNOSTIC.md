@@ -27,7 +27,7 @@ Raw sanitized reports: `artifacts/roc_estimability_diagnostic_report.json`,
 
 Real Phase 8 producers, real BCIC IV 2a data, all 9 subjects (`bci_pipeline.pipeline.run_subject`
 per subject; `bci_pipeline/` and `sensors/` are not modified). Per claim,
-honest/attack samples are constructed behaviourally (CLAUDE.md §3), never
+honest/attack samples are constructed behaviourally (Architecture.md §3), never
 by direct trust injection:
 
 - **Signal** (REAL): honest = `measure_signal_quality()` on each real
@@ -134,7 +134,7 @@ Justification: (a) no distributional assumption is introduced; (b) it
 fails in the conservative direction — it cannot manufacture a permissive
 threshold by extrapolating into unmeasured tail, consistent with the
 architecture's fail-closed / missing-claim-reads-LOW discipline
-(CLAUDE.md §10).
+(Architecture.md §10).
 
 ## 5. Measured resolution note — does the trigger actually differentiate by budget?
 
@@ -191,7 +191,7 @@ the Tail-Floor Rule's conservative floor) eventually produces has
 somewhere to be written down.
 
 **Stable-label convention (updated after implementation traced the actual
-hash coverage — see `docs/CLAUDE-MD-DIFF-SBA-FREEZE-APPLIED.md`'s
+hash coverage — see `docs/Architecture-MD-DIFF-SBA-FREEZE-APPLIED.md`'s
 correction entry):** every θ1/θ2 Phase 9 derives carries a
 `resolution_status ∈ {pending, stable, tail_floor}` label, per claim per
 swept budget, implemented in `config/eis.v1.json` (not a reporting-only
@@ -200,7 +200,7 @@ convention as first drafted) and validated fail-closed by
 by `roc_config_hash()` — confirmed directly: mutating only a
 resolution_status value changes the hash
 (`tests/test_bands.py:RocConfigHashCoversResolutionStatusTests`). This is
-NOT a new wire/signed field — CLAUDE.md §8's frozen Statement/Verdict
+NOT a new wire/signed field — Architecture.md §8's frozen Statement/Verdict
 schema is byte-identical (confirmed by source hash and AST inspection, not
 asserted) — but it is also not silently editable: it is one of the
 objects §8's existing six-config-hash discipline already protects
@@ -211,13 +211,13 @@ reads this field.
 Feasibility-region values and any Tail-Floor-Rule-derived threshold value
 remain outputs of Phase 9, not pre-registered here — only the methodology
 (event model, apportionment, β derivation, ppb representation, and now the
-Tail-Floor Rule) is fixed by this document and by CLAUDE.md §20.
+Tail-Floor Rule) is fixed by this document and by Architecture.md §20.
 
 ## 7. Mutation kill rate and regression
 
 `roc_estimability/` mutation harness: 13/13 (100%), including the two new
 mutants covering the generalized `min_subjects_separating` parameter added
 for this full-9 self-check. Pure core (`tests/`): 223/223 unaffected.
-`tests_roc_estimability`: 40/40. CLAUDE.md was not modified by either
+`tests_roc_estimability`: 40/40. Architecture.md was not modified by either
 diagnostic run itself (only by the separate, explicit freeze pass this
 document's findings feed into).

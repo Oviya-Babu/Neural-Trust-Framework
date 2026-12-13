@@ -1,4 +1,4 @@
-"""Phase 9 measured-ROC threshold derivation (CLAUDE.md 14 Phase 9, 20's
+"""Phase 9 measured-ROC threshold derivation (Architecture.md 14 Phase 9, 20's
 SBA methodology and Tail-Floor Rule).
 
 This is NOT roc_estimability/stability.py. That module answers a single
@@ -13,7 +13,7 @@ stays intact and inspectable on its own.
 
 Reuses, never reimplements:
   - trust_kernel.bands.derive_thresholds()/validate_roc_points() for the
-    theta1/theta2/band_cap formula itself (CLAUDE.md 4: "same formula, no
+    theta1/theta2/band_cap formula itself (Architecture.md 4: "same formula, no
     special case", regardless of whether the ROC is the Phase 2 placeholder
     or a real measured curve).
   - roc_estimability.stability's public functions (class_separates,
@@ -27,10 +27,10 @@ Reuses, never reimplements:
 Adds, new in this module:
   - build_roc_points(): a real, empirical step-function ROC curve from
     honest/attack raw_measurement samples (no parametric tail model fitted,
-    per CLAUDE.md 20's Tail-Floor Rule justification (a)).
+    per Architecture.md 20's Tail-Floor Rule justification (a)).
   - Symmetric HIGH-tail counterparts of stability.py's low-tail bootstrap/
     LOSO functions, for evaluating the Tail-Floor Rule at theta2 (the
-    high-TPR/1-beta end) -- CLAUDE.md 20: "The rule applies identically to
+    high-TPR/1-beta end) -- Architecture.md 20: "The rule applies identically to
     theta1 (low-FPR end) and theta2 (high-TPR/1-beta end)". stability.py's
     _low_tail_threshold is deliberately one-sided (built only for the
     diagnostic's low-FPR question); rather than touch that ephemerality-
@@ -47,12 +47,12 @@ from trust_kernel.bands import PPB_SCALE, TrustLevel, derive_thresholds, validat
 def build_roc_points(honest, attack, *, polarity: int = 1, scale: int = PPB_SCALE):
     """Real, empirical ROC curve from honest/attack raw_measurement
     samples. Same 'flag as attack if polarity*raw_measurement < threshold'
-    convention as trust_kernel.bands.band()/score() (CLAUDE.md 4: lower
+    convention as trust_kernel.bands.band()/score() (Architecture.md 4: lower
     score is uniformly more attack-like once oriented by polarity).
     Candidate thresholds are every distinct oriented score actually
     observed in honest+attack, plus one sentinel strictly below the
     minimum -- a step function over only what was measured, never smoothed
-    or interpolated (CLAUDE.md 20's Tail-Floor Rule: "no parametric tail
+    or interpolated (Architecture.md 20's Tail-Floor Rule: "no parametric tail
     model is fitted").
     """
     if not honest or not attack:
@@ -84,7 +84,7 @@ def _high_tail_threshold(attack, polarity: int = 1):
     attack score, so TPR(theta) = (N-1)/N is the largest value strictly
     below 1 this sample size can resolve -- the closest empirically
     locatable proxy for 'TPR >= 1-beta' when beta is far below 1/N
-    (CLAUDE.md 20's measured-resolution note), same role
+    (Architecture.md 20's measured-resolution note), same role
     _low_tail_threshold plays for FPR <= alpha."""
     if len(attack) < 2:
         return None
@@ -164,14 +164,14 @@ def leave_one_subject_out_swing_high_tail(subject_ids, subjects_honest: dict, su
 
 
 # --------------------------------------------------------------------------
-# Tail-Floor Rule evaluation (CLAUDE.md 20, verbatim criteria) and the
+# Tail-Floor Rule evaluation (Architecture.md 20, verbatim criteria) and the
 # combined per-(claim, budget) operating-point derivation.
 # --------------------------------------------------------------------------
 
 def evaluate_tail_floor_rule(*, cohort_subjects, subjects_honest, subjects_attack,
                               full_pool_subjects, min_subjects_separating,
                               n_boot: int = 1000, seed: int = 0) -> dict:
-    """Evaluates CLAUDE.md 20's three fixed bars independently for theta1
+    """Evaluates Architecture.md 20's three fixed bars independently for theta1
     (low-FPR end) and theta2 (high-TPR end), on the cohort actually used to
     derive that claim's threshold: fewer than min_subjects_separating of
     the cohort separating both classes, OR bootstrap band-width ratio > 2x
@@ -239,7 +239,7 @@ def derive_claim_operating_point(*, honest, attack, alpha_ppb: int, beta_ppb: in
     reimplemented) -> Tail-Floor Rule evaluation at both ends ->
     resolution_status. `honest`/`attack` are the pooled samples from
     `cohort_subjects` (the cohort actually used to derive this claim's
-    threshold, per CLAUDE.md 20's per-claim cohort table); the wider
+    threshold, per Architecture.md 20's per-claim cohort table); the wider
     `subjects_honest`/`subjects_attack` dicts (keyed by subject id) are
     used only for the Tail-Floor Rule's own stability checks (which need
     per-subject structure), never to change which samples the threshold
@@ -251,7 +251,7 @@ def derive_claim_operating_point(*, honest, attack, alpha_ppb: int, beta_ppb: in
     RESOLUTION_STATUS_VALUES / SWEPT_BUDGET_LABELS predate a two-sided
     representation): 'tail_floor' if EITHER end triggers, 'stable' only if
     both do not -- the conservative direction, consistent with this
-    architecture's fail-closed discipline (CLAUDE.md 10). The per-side
+    architecture's fail-closed discipline (Architecture.md 10). The per-side
     detail is preserved in tail_floor_detail for the full report/artifact,
     not discarded.
     """

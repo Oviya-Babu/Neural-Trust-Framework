@@ -1,15 +1,15 @@
-# Applied CLAUDE.md diff — SBA methodology freeze (§20/§28), with the Tail-Floor Rule
+# Applied Architecture.md diff — SBA methodology freeze (§20/§28), with the Tail-Floor Rule
 
-**APPLIED.** CLAUDE.md's md5 changed from `bd3990f25199177fd5d5bbfb6cce539b`
+**APPLIED.** Architecture.md's md5 changed from `bd3990f25199177fd5d5bbfb6cce539b`
 (before this pass; unchanged since the first, unapplied draft in
-`docs/CLAUDE-MD-DIFF-SBA-FREEZE-PROPOSED.md`) to
+`docs/Architecture-MD-DIFF-SBA-FREEZE-PROPOSED.md`) to
 `065e8649b7a0fdf71f400823da5a3576` (after). Diffed by hand against the
 edit history below: the change is exactly the three edits listed, nothing
 else. §3 (threat model), §4 (trust model), §6 (enforcement), §9 (crypto
 rules), and every other existing section's text are byte-identical before
 and after.
 
-This supersedes `docs/CLAUDE-MD-DIFF-SBA-FREEZE-PROPOSED.md`, which
+This supersedes `docs/Architecture-MD-DIFF-SBA-FREEZE-PROPOSED.md`, which
 predated the ROC-estimability diagnostic and the Tail-Floor Rule and
 covered only the α/β methodology (event model, apportionment, β
 derivation, ppb representation). Everything from that draft is retained
@@ -39,8 +39,8 @@ Changelog: 2026-07-21 — SBA (Session Budget Allocation) methodology frozen int
 
 ## Edit 3 — new §20 and §28, inserted after §18, before `## Environment & Workspace Rules`
 
-Full text as it now appears in CLAUDE.md (reproduced here verbatim for
-the audit trail — see CLAUDE.md itself for the authoritative, current
+Full text as it now appears in Architecture.md (reproduced here verbatim for
+the audit trail — see Architecture.md itself for the authoritative, current
 copy):
 
 - §20's opening four paragraphs (Event model, α, β, Note, Representation)
@@ -61,8 +61,8 @@ copy):
 
 ## Confirmation
 
-- `md5sum CLAUDE.md` before: `bd3990f25199177fd5d5bbfb6cce539b`.
-- `md5sum CLAUDE.md` after: `065e8649b7a0fdf71f400823da5a3576`.
+- `md5sum Architecture.md` before: `bd3990f25199177fd5d5bbfb6cce539b`.
+- `md5sum Architecture.md` after: `065e8649b7a0fdf71f400823da5a3576`.
 - Full-file read after the edit confirmed §1 through §18 unchanged except
   the two intended edits (changelog line, §17 bullet), §18 unchanged, the
   `## Environment & Workspace Rules` block unchanged and still last in the
@@ -70,7 +70,7 @@ copy):
 - No code, config, or test file was touched by this pass beyond the
   documentation listed here (`docs/ROC-ESTIMABILITY-DIAGNOSTIC.md`,
   `docs/OSF-PREREGISTRATION.md`, this file, and the superseded-marker
-  added to `docs/CLAUDE-MD-DIFF-SBA-FREEZE-PROPOSED.md`) and the real-data
+  added to `docs/Architecture-MD-DIFF-SBA-FREEZE-PROPOSED.md`) and the real-data
   diagnostic driver/tests from Part 1 (`experiments/calibration_full9_sufficiency.py`,
   `roc_estimability/stability.py`'s generalized `claim_sufficiency_verdict`,
   `tests_roc_estimability/test_stability.py`, `harnesses/mutation_check_roc_estimability.py`).
@@ -78,7 +78,7 @@ copy):
 ## Correction (same day) — resolution_status hash coverage
 
 §20's original text (above) stated resolution_status was "never a signed
-or hashed field," written when the field existed only in prose (CLAUDE.md,
+or hashed field," written when the field existed only in prose (Architecture.md,
 docs) and nowhere in code — trivially true at the time, because there was
 nothing to hash. A direct trace (`grep -rn "resolution_status"` across all
 `.py`/`.json` files) confirmed this: zero hits outside documentation.
@@ -105,8 +105,8 @@ check), but it is also not silently editable — it is covered by §8's
 existing six-config-hash discipline, the same protection every other
 config value already has.
 
-- `md5sum CLAUDE.md` before this correction: `065e8649b7a0fdf71f400823da5a3576`.
-- `md5sum CLAUDE.md` after this correction: `3acda0e853af3f446ac7fb33567fed10`.
+- `md5sum Architecture.md` before this correction: `065e8649b7a0fdf71f400823da5a3576`.
+- `md5sum Architecture.md` after this correction: `3acda0e853af3f446ac7fb33567fed10`.
 - `config/eis.v1.json`'s `roc_config_hash()` before adding resolution_status:
   `edc176940acebc0be9ffdda836981557e9597be34d162f6653194d4037b1b197`.
 - `config/eis.v1.json`'s `roc_config_hash()` after: `cfeb34557eef7a2eb777d11f845cdcb013c48e3dd4ceadabcd02e3d8f8a8985d`.

@@ -1,4 +1,4 @@
-"""Phase 4 driver (CLAUDE.md §14): evidence log + verdict replay.
+"""Phase 4 driver (Architecture.md §14): evidence log + verdict replay.
 
 Produces three reportable results (§12):
   (a) tamper-evidence -- mutate a statement at chain position k, confirm

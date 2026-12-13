@@ -21,7 +21,7 @@ and layout rationale.
 
 | What | Env | Why separate |
 |---|---|---|
-| Pure core (`trust_kernel/`, `evidence_plane/`, `enforcement/`, `observer/`, `event_model/`, `sba_validation/`, `roc_estimability/`, `latency/`, `attack_framework/`) | system `python3`, **zero deps** | Artifact reproduction must be `python3 -m unittest discover -s tests` with nothing to resolve (CLAUDE.md §11). |
+| Pure core (`trust_kernel/`, `evidence_plane/`, `enforcement/`, `observer/`, `event_model/`, `sba_validation/`, `roc_estimability/`, `latency/`, `attack_framework/`) | system `python3`, **zero deps** | Artifact reproduction must be `python3 -m unittest discover -s tests` with nothing to resolve (Architecture.md §11). |
 | `bci_pipeline/`, `sensors/`, real-data `experiments/*` | `.venv-pipeline` | Real EEG signal processing genuinely needs numpy/scipy/mne/moabb/pyriemann/cryptography. |
 | `experiments/generate_figures.py` | `.venv-figures` | Needs only matplotlib, over already-computed JSON — no reason to inherit the pipeline venv's heavier deps. |
 | `experiments/generate_dashboard.py`, `experiments/run_all_mutation_harnesses.py` | system `python3` | Pure aggregation over already-computed JSON, or subprocess orchestration — no special deps either. |

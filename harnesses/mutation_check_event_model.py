@@ -1,6 +1,6 @@
 """Mutation testing harness for event_model/ (event-counting investigation,
 prerequisite to Phase 9). Same technique and criterion as
-harnesses/mutation_check.py and harnesses/mutation_check_sba.py (CLAUDE.md
+harnesses/mutation_check.py and harnesses/mutation_check_sba.py (Architecture.md
 12: 100% kill rate) -- kept as a separate harness scoped to event_model/ +
 tests_event_model/, no dependency on trust_kernel/ (this module is pure
 statistics, unlike sba_validation/).

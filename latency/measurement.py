@@ -1,5 +1,5 @@
 """Pure statistics and bounded-wait orchestration for Phase 10's latency
-evaluation (CLAUDE.md 7, 14). Zero heavy dependencies (stdlib only),
+evaluation (Architecture.md 7, 14). Zero heavy dependencies (stdlib only),
 following the same pattern as event_model/, sba_validation/,
 roc_estimability/ -- pure functions, testable and mutation-testable without
 real EEG data or real sensor hardware.
@@ -9,12 +9,12 @@ computations over plain lists/dicts of already-measured latency samples (in
 milliseconds) -- they never measure anything themselves.
 
 collect_within_deadline() is the one function here that touches real time
-and real threads: it is the orchestration primitive that makes CLAUDE.md 7's
+and real threads: it is the orchestration primitive that makes Architecture.md 7's
 "a missing statement is never waited for" property something Phase 10 can
 demonstrate directly, not just assert. A task still running when the
 deadline elapses is simply absent from the result -- the caller proceeds
 with whatever has arrived, exactly as trust_kernel/bands.py's
-reduce_dimension() already treats a missing claim (CLAUDE.md 10: "a missing
+reduce_dimension() already treats a missing claim (Architecture.md 10: "a missing
 record is evidence of a problem, not absence of evidence"). This function
 does not modify, wrap, or replace anything in trust_kernel/ or
 enforcement/ -- it only decides which of several concurrently-running
@@ -67,16 +67,16 @@ def stage_overhead(baseline_stats: dict, architecture_stats: dict) -> dict:
 
 def overhead_fraction_of_window(overhead_ms: float, window_period_ms: float = 100.0) -> float:
     """Overhead expressed as a fraction of the 100ms window budget
-    (CLAUDE.md 7), the form the headline result must be reported in."""
+    (Architecture.md 7), the form the headline result must be reported in."""
     if window_period_ms <= 0:
         raise ValueError("window_period_ms must be positive")
     return overhead_ms / window_period_ms
 
 
 def budget_compliance(measured_p99_ms: float, budget_ms: float) -> dict:
-    """Compares a measured p99 against one of CLAUDE.md 7's FROZEN timing
+    """Compares a measured p99 against one of Architecture.md 7's FROZEN timing
     parameters. Reports the violation; never adjusts the budget to fit the
-    measurement (CLAUDE.md 7's own instruction: 'flag any violation rather
+    measurement (Architecture.md 7's own instruction: 'flag any violation rather
     than adjusting the budget')."""
     return {
         "measured_p99_ms": measured_p99_ms,
@@ -92,7 +92,7 @@ def collect_within_deadline(tasks: dict, deadline_s: float) -> dict:
     them to complete. Returns {name: return_value} only for tasks that
     completed successfully within the deadline; a task still running (or
     that raised) when the deadline elapses is simply absent from the
-    result -- never retried, never awaited further, matching CLAUDE.md 10's
+    result -- never retried, never awaited further, matching Architecture.md 10's
     "a sensor that cannot measure emits nothing... never a default, never a
     sentinel, never a guess" for the case where it cannot measure IN TIME.
     daemon=True so an abandoned (hung) thread can never block process exit.

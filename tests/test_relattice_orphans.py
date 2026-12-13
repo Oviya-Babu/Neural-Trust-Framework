@@ -1,4 +1,4 @@
-"""L8->L6 relattice orphan check (CLAUDE.md changelog 2026-07-19).
+"""L8->L6 relattice orphan check (Architecture.md changelog 2026-07-19).
 
 Confirms no config file still references the removed Safety/Context
 dimensions, claim types, or source_ids, and that trust_kernel.bands.

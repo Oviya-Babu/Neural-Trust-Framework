@@ -1,4 +1,4 @@
-"""FSI (Firmware/Software Integrity) evidence producer (CLAUDE.md §2, §3,
+"""FSI (Firmware/Software Integrity) evidence producer (Architecture.md §2, §3,
 §10, Phase 8 Step 3).
 
 Per config/claim_registry.json's fsi.provisional_v0 entry:
@@ -10,14 +10,14 @@ EMULATED_PROTOCOL because swtpm is a software emulation of the TPM chip,
 not a discrete hardware root of trust, and because everything here runs
 on the same host under test.
 
-CLAUDE.md §3's Position A is explicit and must not be softened by this
+Architecture.md §3's Position A is explicit and must not be softened by this
 module's existence: "Position A (locked): all evidence including FSI is
 software-forgeable in V1. CTPR therefore provides no adversarial bound in
 V1. T5 rests entirely on enforcement-plane termination." This producer
 demonstrates the protocol logic (a real quote is verified, real attacks
 against the protocol are caught) under honest operation and against an
 A_data that has not compromised this host -- it does not and cannot
-discharge TA1's writability clause against A_code (CLAUDE.md §3's TA1
+discharge TA1's writability clause against A_code (Architecture.md §3's TA1
 table: only a hardware root of trust does that, §16 future work).
 
 Boot-time-only scope (also load-bearing, not a caveat to skip past): the
@@ -71,7 +71,7 @@ nothing (§10's sensor contract: "a sensor that cannot measure emits
 nothing"), which the kernel then reads as LOW via absence, not via this
 module returning a synthetic low value.
 
-CTPR (CLAUDE.md §4): FSI is the parent in CTPR's two edges (FSI->Signal,
+CTPR (Architecture.md §4): FSI is the parent in CTPR's two edges (FSI->Signal,
 FSI->Model). This producer's honest-evidence-conditional nature is exactly
 why: "effective_child = meet(child, g(FSI_level))" only means something
 under honest operation -- Position A already states FSI provides no
